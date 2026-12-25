@@ -1,0 +1,1407 @@
+{% assign show_section = true %}
+{% if section.settings.only_on_homepage and template.name != 'index' %}
+{% assign show_section = false %}
+{% endif %}
+{% if show_section %}
+{% assign media_base = section.settings.files_base_url | strip %}
+{% if media_base == blank %}
+{% assign media_base = 'https://cdn.shopify.com/s/files/1/0788/8361/8906/files' %}
+{% endif %}
+{% assign dog_video_url = section.settings.dog_video_url | strip %}
+{% if dog_video_url == blank %}
+{% assign dog_video_url = 'https://cdn.shopify.com/videos/c/vp/bfcb04dcb4484bd4a8a224dcb6c66ea2/bfcb04dcb4484bd4a8a224dcb6c66ea2.HD-720p-4.5Mbps-106577540.mp4' %}
+{% endif %}
+{% assign cat_video_url = section.settings.cat_video_url | strip %}
+{% if cat_video_url == blank %}
+{% assign cat_video_url = 'https://cdn.shopify.com/videos/c/vp/4ce1d1af69de446c83a87705f1aecfb1/4ce1d1af69de446c83a87705f1aecfb1.HD-720p-4.5Mbps-106577541.mp4' %}
+{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+.icp-ak{--ak-navy:#12455d;--ak-plum:#13394d;--ak-indigo:#1f789f;--ak-rose:#f07b1a;--ak-rose-soft:#fff4ea;--ak-coral:#e87216;--ak-mint:#2b9e8f;--ak-mint-soft:#ebf8f5;--ak-mint-border:#b3e2da;--ak-amber:#d97706;--ak-amber-soft:#fff8ed;--ak-red:#dc2626;--ak-red-soft:#fef2f2;--ak-white:#ffffff;--ak-bg-soft:#f7fafc;--ak-mist:#edf5f9;--ak-border:#dce8ef;--ak-border-strong:#c5d8e3;--ak-ink:#1b3140;--ak-muted:#516b7d;--ak-font-head:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ak-font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--ak-radius-sm:8px;--ak-radius-md:12px;--ak-radius-pill:999px;--ak-shadow-sm:0 4px 16px rgba(18,69,93,0.06);--ak-shadow-md:0 14px 44px rgba(18,69,93,0.09);--ak-shadow-lg:0 24px 80px rgba(18,69,93,0.12);--ak-shadow-faq:0 6px 28px -10px rgba(18,69,93,0.18);--ak-shadow-float:0 30px 75px rgba(18,69,93,0.11);--ak-shadow-accent:0 14px 34px rgba(240,123,26,0.3);font-family:var(--ak-font-body);font-size:16px;line-height:1.65;color:var(--ak-ink);background:var(--ak-white);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.icp-ak *,.icp-ak *::before,.icp-ak *::after{box-sizing:border-box}
+:where(.icp-ak h1,.icp-ak h2,.icp-ak h3,.icp-ak h4){font-family:var(--ak-font-head);color:var(--ak-plum);margin:0;line-height:1.22;letter-spacing:-0.02em;font-weight:800}
+:where(.icp-ak p){margin:0}
+:where(.icp-ak a){color:inherit}
+.icp-ak:is(.icp-hero__grid,.icp-zz-row,.icp-finder-card,.icp-measure-grid,.icp-contact-card,.icp-adv-grid,.icp-mask-grid,.icp-care-grid,.icp-specs-grid,.icp-steps-row,.icp-row-2)>*{min-width:0}
+.icp-ak img,.icp-ak video{max-width:100%;display:block}
+.icp-ak button,.icp-ak input,.icp-ak select,.icp-ak textarea{font-family:inherit}
+.icp-wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.icp-section{padding:92px 0;position:relative;scroll-margin-top:76px}
+.icp-video-band{scroll-margin-top:76px}
+.icp-section--soft{background:var(--ak-bg-soft)}
+.icp-topbar{background:#145370;color:rgba(255,255,255,0.95);font-size:12.5px;font-weight:500;padding:9px 16px;text-align:center}
+.icp-topbar .icp-sep{opacity:0.4;margin:0 10px}
+.icp-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--ak-font-head);font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:var(--ak-coral);margin-bottom:12px}
+.icp-eyebrow--mint{color:var(--ak-mint)}
+.icp-eyebrow--indigo{color:var(--ak-indigo)}
+.icp-eyebrow--light{color:#ffd1a3}
+.icp-sec-head{text-align:center;max-width:680px;margin:0 auto 52px}
+.icp-sec-head h2{font-size:clamp(30.4px,3.2vw,40.8px);margin-bottom:14px}
+.icp-sec-head p{color:var(--ak-muted);font-size:16.8px}
+.icp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:var(--ak-radius-sm);border:1.5px solid transparent;font-family:var(--ak-font-head);font-size:15.4px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform 0.2s ease,background-color 0.2s ease,border-color 0.2s ease,box-shadow 0.2s ease;white-space:nowrap}
+.icp-btn--primary{background:var(--ak-navy);color:#fff;box-shadow:0 10px 26px rgba(16,33,54,0.22)}
+.icp-btn--primary:hover{background:var(--ak-indigo);transform:translateY(-2px)}
+.icp-btn--accent{background:var(--ak-rose);color:#fff;box-shadow:var(--ak-shadow-accent)}
+.icp-btn--accent:hover{background:#d9690e;transform:translateY(-2px)}
+.icp-btn--outline{background:transparent;color:var(--ak-plum);border-color:var(--ak-border-strong)}
+.icp-btn--outline:hover{border-color:var(--ak-indigo);color:var(--ak-indigo);background:rgba(31,120,159,0.06)}
+.icp-btn--glass{background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.34)}
+.icp-btn--glass:hover{background:rgba(255,255,255,0.22)}
+.icp-btn--sm{padding:10px 18px;font-size:14.1px}
+.icp-btn--full{width:100%}
+.icp-btn:disabled{opacity:0.6;cursor:wait}
+.icp-hero{position:relative;background:linear-gradient(125deg,#0f3d54 0%,#195f7f 54%,#1f789f 100%);color:#fff;padding:82px 0 92px;overflow:hidden}
+.icp-hero::before{content:"";position:absolute;top:-160px;right:8%;width:580px;height:580px;border-radius:50%;background:radial-gradient(circle,rgba(43,158,143,0.28) 0%,transparent 72%);pointer-events:none}
+.icp-hero__grid{position:relative;z-index:2;display:grid;grid-template-columns:1.04fr 1fr;gap:48px;align-items:center}
+.icp-hero__pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:var(--ak-radius-pill);background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.24);font-size:12.5px;font-weight:700;color:#e6f6fb;margin-bottom:20px}
+.icp-hero__dot{display:inline-block !important;width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 0 4px rgba(94,234,212,0.22)}
+.icp-hero h1{color:#fff;font-size:clamp(35.2px,4.3vw,52.8px);line-height:1.14;letter-spacing:-0.028em;margin-bottom:20px}
+.icp-hero h1 span{color:#ffb86c}
+.icp-hero__lead{font-size:17.3px;line-height:1.68;color:rgba(255,255,255,0.84);max-width:520px;margin-bottom:28px}
+.icp-hero__ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+.icp-hero__meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:22px;border-top:1px solid rgba(255,255,255,0.14)}
+.icp-hero__stat strong{display:block;font-family:var(--ak-font-head);font-size:17.9px;color:#fff}
+.icp-hero__stat span{font-size:12.5px;color:rgba(255,255,255,0.72)}
+.icp-hero__visual{position:relative}
+.icp-hero__frame{border-radius:18px;overflow:hidden;box-shadow:0 32px 84px rgba(0,0,0,0.38);border:1px solid rgba(255,255,255,0.16);aspect-ratio:4 / 3;background:#0d1a2b}
+.icp-hero__frame img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.icp-hero__float{position:absolute;left:-26px;bottom:-22px;display:flex;align-items:center;gap:14px;background:#fff;color:var(--ak-ink);border-radius:14px;padding:12px 18px 12px 12px;box-shadow:0 22px 60px rgba(10,20,38,0.32);border:1px solid var(--ak-border);max-width:340px}
+.icp-hero__float-img{width:64px;height:64px;border-radius:10px;background:var(--ak-mist);display:flex;align-items:center;justify-content:center;padding:6px;flex-shrink:0}
+.icp-hero__float-img img{max-width:100%;max-height:100%;object-fit:contain}
+.icp-hero__float-sku{font-size:11px;font-weight:800;letter-spacing:0.08em;color:var(--ak-indigo);text-transform:uppercase}
+.icp-hero__float-title{font-family:var(--ak-font-head);font-size:13.5px;font-weight:800;color:var(--ak-plum);margin:2px 0}
+.icp-hero__float-price{font-size:12.5px;color:var(--ak-mint);font-weight:700}
+.icp-jump-bar{background:#fff;border-bottom:1px solid var(--ak-border);padding:12px 0}
+.icp-jump-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.icp-jump-links{display:flex;flex-wrap:wrap;gap:18px}
+.icp-jump-links a{text-decoration:none;font-family:var(--ak-font-head);font-size:13px;font-weight:700;color:var(--ak-plum)}
+.icp-jump-links a:hover{color:var(--ak-rose)}
+.icp-adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.icp-adv-card{background:#fff;border:1px solid var(--ak-border);border-radius:var(--ak-radius-md);padding:36px 30px;text-align:center;box-shadow:var(--ak-shadow-sm);transition:transform 0.25s ease,box-shadow 0.25s ease}
+.icp-adv-card:hover{transform:translateY(-5px);box-shadow:var(--ak-shadow-lg);border-color:transparent}
+.icp-adv-icon{width:62px;height:62px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center}
+.icp-adv-icon--rose{background:var(--ak-rose-soft);color:var(--ak-rose)}
+.icp-adv-icon--indigo{background:#e6f3f8;color:var(--ak-indigo)}
+.icp-adv-icon--mint{background:var(--ak-mint-soft);color:var(--ak-mint)}
+.icp-adv-card h3{font-size:19.2px;margin-bottom:10px}
+.icp-adv-card p{font-size:15.4px;color:var(--ak-muted)}
+.icp-zigzag{display:flex;flex-direction:column;gap:84px}
+.icp-zz-row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.icp-zz-row--reverse .icp-zz-media{order:2}
+.icp-zz-media{border-radius:16px;overflow:hidden;box-shadow:var(--ak-shadow-lg);background:var(--ak-mist);border:1px solid var(--ak-border)}
+.icp-zz-media--stage{background:radial-gradient(circle at 50% 45%,#f0f9f7 0%,#f3f5f9 68%,#eaeef5 100%);padding:38px 26px;display:flex;flex-direction:column;align-items:center}
+.icp-zz-media--stage img{max-height:360px;width:auto;object-fit:contain;filter:drop-shadow(0 24px 36px rgba(16,33,54,0.14))}
+.icp-zz-media--white{background:#fff;padding:34px 24px}
+.icp-zz-media--white img{width:100%;height:auto;mix-blend-mode:multiply}
+.icp-zz-media--photo{aspect-ratio:4 / 3}
+.icp-zz-media--photo img{width:100%;height:100%;object-fit:cover}
+.icp-zz-cap{margin-top:12px;font-size:12.5px;font-weight:600;color:var(--ak-muted);text-align:center}
+.icp-zz-copy h2{font-size:clamp(27.2px,2.8vw,35.2px);margin-bottom:16px}
+.icp-zz-copy p{font-size:16.3px;color:var(--ak-muted);margin-bottom:18px}
+.icp-pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.icp-pill{background:var(--ak-mist);color:var(--ak-plum);border:1px solid var(--ak-border);border-radius:var(--ak-radius-pill);padding:6px 13px;font-size:12.5px;font-weight:700}
+.icp-price-block{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.icp-price-now{font-family:var(--ak-font-head);font-size:30.4px;font-weight:800;color:var(--ak-plum)}
+.icp-price-note{font-size:13px;font-weight:600;color:var(--ak-mint);background:var(--ak-mint-soft);border:1px solid var(--ak-mint-border);padding:4px 10px;border-radius:var(--ak-radius-pill)}
+.icp-btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.icp-sku-hint{margin-top:12px;font-size:12.5px;color:var(--ak-muted)}
+.icp-check-list{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.icp-check-list li{display:flex;align-items:flex-start;gap:10px;font-size:15.4px;color:var(--ak-ink)}
+.icp-check-dot{width:20px;height:20px;border-radius:50%;background:var(--ak-mint-soft);color:var(--ak-mint);display:inline-grid;place-items:center;flex-shrink:0;margin-top:3px}
+.icp-specs-band{background:#fff;color:var(--ak-ink);border:1px solid var(--ak-border);border-top:4px solid var(--ak-indigo);border-radius:18px;padding:44px 42px;box-shadow:var(--ak-shadow-md);position:relative;overflow:hidden}
+.icp-specs-band__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.icp-specs-band__head h2{color:var(--ak-plum);font-size:clamp(24.8px,2.5vw,33.6px);max-width:560px}
+.icp-specs-band .icp-eyebrow--light{color:var(--ak-indigo)}
+.icp-specs-band .icp-btn--glass{background:var(--ak-mist);color:var(--ak-indigo);border-color:#c2dde9}
+.icp-specs-band .icp-btn--glass:hover{background:#dceef6}
+.icp-specs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.icp-spec-stat{background:var(--ak-mist);border:1px solid var(--ak-border);border-radius:14px;padding:20px}
+.icp-spec-stat strong{display:block;font-family:var(--ak-font-head);font-size:24px;color:var(--ak-plum);margin-bottom:4px}
+.icp-spec-stat span{font-size:13px;color:var(--ak-muted)}
+.icp-specs-drawer{margin-top:24px;background:var(--ak-bg-soft);border:1px solid var(--ak-border);border-radius:14px;padding:20px 24px;display:none}
+.icp-specs-drawer.is-open{display:block}
+.icp-specs-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 26px;font-size:13.5px;margin:0}
+.icp-specs-kv div{border-bottom:1px solid var(--ak-border);padding-bottom:10px}
+.icp-specs-kv dt{color:var(--ak-muted);font-size:12px}
+.icp-specs-kv dd{margin:2px 0 0;color:var(--ak-plum);font-weight:700}
+.icp-specs-note{margin-top:14px;font-size:12.5px;color:var(--ak-muted)}
+.icp-unit-bar{display:inline-flex;gap:4px;padding:4px;border-radius:var(--ak-radius-pill);background:var(--ak-mist);border:1px solid var(--ak-border);margin-top:18px}
+.icp-unit-bar button{border:0;background:transparent;padding:7px 16px;border-radius:var(--ak-radius-pill);font-family:var(--ak-font-head);font-size:12.5px;font-weight:700;color:var(--ak-muted);cursor:pointer}
+.icp-unit-bar button[aria-pressed="true"]{background:#fff;color:var(--ak-plum);box-shadow:0 2px 8px rgba(16,33,54,0.1)}
+.icp-mask-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.icp-mask-card{background:#fff;border:1.5px solid var(--ak-border);border-radius:16px;padding:28px 24px 26px;display:flex;flex-direction:column;box-shadow:var(--ak-shadow-sm);position:relative;transition:transform 0.24s ease,box-shadow 0.24s ease,border-color 0.24s ease}
+.icp-mask-card:hover{transform:translateY(-4px);box-shadow:var(--ak-shadow-md)}
+.icp-mask-card.is-recommended{border-color:var(--ak-mint);box-shadow:0 0 0 5px rgba(42,157,143,0.12),var(--ak-shadow-md)}
+.icp-mask-badge{position:absolute;top:16px;right:16px;font-size:11px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;padding:4px 10px;border-radius:var(--ak-radius-pill);background:var(--ak-mist);color:var(--ak-indigo)}
+.icp-mask-card.is-recommended .icp-mask-badge{background:var(--ak-mint);color:#fff}
+.icp-mask-stage{height:185px;border-radius:12px;background:var(--ak-mist);display:flex;align-items:flex-end;justify-content:center;padding:16px;margin-bottom:18px}
+.icp-mask-stage img{max-height:100%;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.icp-mask-card h3{font-size:21.1px;margin-bottom:4px}
+.icp-mask-sku{font-family:var(--ak-font-head);font-size:12.5px;font-weight:800;letter-spacing:0.06em;color:var(--ak-rose);margin-bottom:6px}
+.icp-mask-for{font-size:14.4px;color:var(--ak-muted);min-height:44px;margin-bottom:14px}
+.icp-mask-specs{border-top:1px solid var(--ak-border);margin-bottom:18px;flex:1}
+.icp-mask-spec-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--ak-border);font-size:13.5px}
+.icp-mask-spec-row span{color:var(--ak-muted)}
+.icp-mask-spec-row strong{color:var(--ak-plum);font-weight:700;white-space:nowrap}
+.icp-mask-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.icp-mask-price{font-family:var(--ak-font-head);font-size:22.4px;font-weight:800;color:var(--ak-plum)}
+.icp-mask-price small{font-size:12px;font-weight:600;color:var(--ak-muted)}
+.icp-fit-callout{margin-top:28px;background:#fff;border:1px solid var(--ak-border);border-left:4px solid var(--ak-mint);border-radius:12px;padding:18px 22px;display:flex;align-items:flex-start;gap:14px;box-shadow:var(--ak-shadow-sm)}
+.icp-fit-callout__ico{width:34px;height:34px;border-radius:50%;background:var(--ak-mint-soft);color:var(--ak-mint);display:grid;place-items:center;flex-shrink:0}
+.icp-fit-callout p{font-size:15px}
+.icp-finder-card{background:#fff;border:1px solid var(--ak-border);border-radius:20px;padding:40px;box-shadow:var(--ak-shadow-lg);display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:start}
+.icp-field{margin-bottom:18px}
+.icp-field label{display:block;font-family:var(--ak-font-head);font-size:13.5px;font-weight:700;color:var(--ak-plum);margin-bottom:8px}
+.icp-field label span{font-weight:500;color:var(--ak-muted)}
+.icp-seg{display:flex;gap:6px;background:var(--ak-mist);border-radius:12px;padding:5px}
+.icp-seg button{flex:1;border:0;background:transparent;padding:10px 12px;border-radius:8px;font-family:var(--ak-font-head);font-size:13.5px;font-weight:700;color:var(--ak-muted);cursor:pointer}
+.icp-seg button[aria-pressed="true"]{background:#fff;color:var(--ak-plum);box-shadow:0 3px 10px rgba(16,33,54,0.08)}
+.icp-input,.icp-select,.icp-textarea{width:100%;padding:12px 14px;border:1.5px solid var(--ak-border-strong);border-radius:10px;font-size:15.7px;color:var(--ak-ink);background:#fff}
+.icp-input:focus,.icp-select:focus,.icp-textarea:focus{outline:none;border-color:var(--ak-indigo);box-shadow:0 0 0 4px rgba(68,49,141,0.12)}
+.icp-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.icp-result-panel{border-radius:16px;padding:26px;min-height:196px;display:flex;flex-direction:column;justify-content:center;border:1.5px solid var(--ak-border);background:var(--ak-bg-soft)}
+.icp-result-panel.is-ok{background:var(--ak-mint-soft);border-color:var(--ak-mint-border)}
+.icp-result-panel.is-warn{background:var(--ak-amber-soft);border-color:#fcd39c}
+.icp-result-panel.is-bad{background:var(--ak-red-soft);border-color:#fecaca}
+.icp-result-tag{display:inline-flex;font-family:var(--ak-font-head);font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;padding:4px 11px;border-radius:var(--ak-radius-pill);margin-bottom:10px;width:fit-content;background:var(--ak-mist);color:var(--ak-muted)}
+.icp-ak .is-ok .icp-result-tag{background:var(--ak-mint);color:#fff}
+.icp-ak .is-warn .icp-result-tag{background:var(--ak-amber);color:#fff}
+.icp-ak .is-bad .icp-result-tag{background:var(--ak-red);color:#fff}
+.icp-result-panel h3{font-size:22.1px;margin-bottom:8px}
+.icp-result-note{margin-top:10px;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,0.72);font-size:14.1px}
+.icp-result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.icp-meter-wrap{margin-top:26px;padding:18px 18px 14px;background:var(--ak-bg-soft);border:1px solid var(--ak-border);border-radius:14px}
+.icp-meter-title{font-size:12px;font-weight:700;color:var(--ak-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:30px}
+.icp-meter{position:relative;height:14px;border-radius:var(--ak-radius-pill);background:#e2e8f0;margin:0 4px 10px}
+.icp-meter__zone{display:block !important;position:absolute;top:0;height:100%}
+.icp-meter__zone--s{background:#2b9e8f;border-radius:999px 0 0 999px}
+.icp-meter__zone--m{background:#1f789f}
+.icp-meter__zone--l{background:#f07b1a;border-radius:0 999px 999px 0}
+.icp-meter__pin{display:block !important;position:absolute;top:-7px;width:4px;height:28px;border-radius:3px;background:var(--ak-navy);transform:translateX(-50%);box-shadow:0 0 0 2px #fff;transition:left 0.28s ease}
+.icp-meter__pin::after{content:attr(data-label);position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--ak-navy);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.icp-meter__pin.edge-l::after{left:0;transform:none}
+.icp-meter__pin.edge-r::after{left:auto;right:0;transform:none}
+.icp-meter-legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:11.5px;font-weight:700}
+.icp-video-band{background:var(--ak-bg-soft);border-bottom:1px solid var(--ak-border);padding:80px 0 76px;scroll-margin-top:76px}
+.icp-video-tabs{display:inline-flex;gap:6px;padding:5px;border-radius:var(--ak-radius-pill);background:var(--ak-mist);border:1px solid var(--ak-border);margin-top:20px}
+.icp-video-tabs button{border:0;background:transparent;padding:10px 22px;border-radius:var(--ak-radius-pill);font-family:var(--ak-font-head);font-size:13.5px;font-weight:700;color:var(--ak-muted);cursor:pointer}
+.icp-video-tabs button[aria-pressed="true"]{background:var(--ak-indigo);color:#fff;box-shadow:0 6px 18px rgba(31,120,159,0.24)}
+.icp-video-shell{max-width:920px;margin:0 auto}
+.icp-gal-stage{position:relative;border-radius:18px;overflow:hidden;background:#0b1625;box-shadow:0 22px 60px rgba(18,69,93,0.16);border:1px solid var(--ak-border);aspect-ratio:4 / 3}
+.icp-gal-stage img,.icp-gal-stage video{width:100%;height:100%;object-fit:cover;display:block}
+.icp-gal-tag{position:absolute;top:16px;left:16px;background:rgba(18,69,93,0.86);color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:var(--ak-radius-pill);padding:6px 14px;font-size:12px;font-weight:700;pointer-events:none}
+.icp-gal-cap{color:var(--ak-muted);font-size:15px;text-align:center;margin:16px auto 18px;max-width:720px}
+.icp-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;max-width:780px;margin:0 auto 40px}
+.icp-thumbs--two{grid-template-columns:repeat(2,minmax(0,220px));justify-content:center;gap:14px}
+.icp-thumbs button{padding:0;border:2.5px solid var(--ak-border);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;position:relative;aspect-ratio:16 / 10}
+.icp-thumbs button[aria-pressed="true"]{border-color:var(--ak-indigo);box-shadow:0 0 0 3px rgba(31,120,159,0.22)}
+.icp-thumbs img{width:100%;height:100%;object-fit:cover}
+.icp-thumb-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(18,69,93,0.36);color:#fff}
+.icp-thumb-lbl{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(18,69,93,0.82);color:#fff;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icp-thumbs button[aria-pressed="true"] .icp-thumb-lbl{background:var(--ak-indigo)}
+.icp-steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:32px;border-top:1px solid var(--ak-border)}
+.icp-step-mini{background:#fff;border:1px solid var(--ak-border);border-top:3px solid var(--ak-indigo);border-radius:14px;padding:20px;color:var(--ak-ink);box-shadow:var(--ak-shadow-sm)}
+.icp-step-num{font-family:var(--ak-font-head);font-size:12px;font-weight:800;letter-spacing:0.08em;color:var(--ak-indigo);margin-bottom:6px}
+.icp-step-mini h4{color:var(--ak-plum);font-size:16px;margin-bottom:6px}
+.icp-step-mini p{color:var(--ak-muted);font-size:14px}
+.icp-measure-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;margin-bottom:52px}
+.icp-measure-steps{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.icp-measure-steps li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--ak-border);border-radius:14px;padding:16px 18px}
+.icp-m-num{width:30px;height:30px;border-radius:50%;background:var(--ak-plum);color:#fff;font-family:var(--ak-font-head);font-size:13px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.icp-measure-steps p{font-size:14.9px;color:var(--ak-muted);margin-top:2px}
+.icp-measure-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.icp-measure-box{background:#fff;border:1.5px solid var(--ak-border);border-radius:16px;overflow:hidden;box-shadow:var(--ak-shadow-md)}
+.icp-measure-box svg{display:block;width:100%;height:auto}
+.icp-measure-cap{padding:12px 14px;border-top:1px solid var(--ak-border);font-family:var(--ak-font-head);font-size:13px;font-weight:700;color:var(--ak-plum);text-align:center;background:var(--ak-bg-soft)}
+.icp-table-card{background:#fff;border:1px solid var(--ak-border);border-radius:16px;padding:28px;box-shadow:var(--ak-shadow-sm)}
+.icp-table-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.icp-filter-pills{display:inline-flex;gap:6px;background:var(--ak-mist);padding:4px;border-radius:var(--ak-radius-pill)}
+.icp-filter-pills button{border:0;background:transparent;padding:6px 14px;border-radius:var(--ak-radius-pill);font-size:12.5px;font-weight:700;color:var(--ak-muted);cursor:pointer}
+.icp-filter-pills button[aria-pressed="true"]{background:#fff;color:var(--ak-plum);box-shadow:0 2px 6px rgba(16,33,54,0.08)}
+.icp-table-scroll{overflow-x:auto}
+.icp-table{width:100%;border-collapse:collapse;font-size:14.7px}
+.icp-table th,.icp-table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--ak-border)}
+.icp-table th{background:var(--ak-mist);font-family:var(--ak-font-head);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--ak-plum)}
+.icp-status-pill{display:inline-flex;padding:4px 10px;border-radius:var(--ak-radius-pill);font-size:12px;font-weight:700;white-space:nowrap}
+.icp-status-pill--s{background:var(--ak-mint-soft);color:#1c7c71}
+.icp-status-pill--m{background:#e6f3f8;color:#176182}
+.icp-status-pill--l{background:var(--ak-rose-soft);color:#c45e0b}
+.icp-status-pill--bad{background:var(--ak-red-soft);color:var(--ak-red)}
+.icp-table-note{margin-top:16px;font-size:13px;color:var(--ak-muted);background:var(--ak-bg-soft);border-left:3px solid var(--ak-coral);padding:10px 14px;border-radius:6px}
+.icp-care-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.icp-care-card{background:#fff;border-radius:14px;padding:34px 28px;box-shadow:var(--ak-shadow-float);border:1px solid rgba(231,235,238,0.7);display:flex;flex-direction:column;gap:12px}
+.icp-care-card__tag{font-family:var(--ak-font-head);font-size:11.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--ak-rose)}
+.icp-care-card p{font-size:15px;color:var(--ak-muted)}
+.icp-care-card__foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--ak-border);font-size:12.5px;font-weight:700;color:var(--ak-indigo)}
+.icp-faq-list{max-width:820px;margin:0 auto;display:grid;gap:14px}
+.icp-faq-item{background:#fff;border-radius:12px;border:1px solid var(--ak-border);box-shadow:var(--ak-shadow-faq);overflow:hidden}
+.icp-faq-q{width:100%;background:transparent;border:0;padding:20px 26px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--ak-font-head);font-size:16.3px;font-weight:700;color:var(--ak-plum);cursor:pointer}
+.icp-faq-plus{width:28px;height:28px;border-radius:50%;background:var(--ak-mist);color:var(--ak-indigo);display:grid;place-items:center;flex-shrink:0;font-size:18px;transition:transform 0.25s ease,background-color 0.25s ease}
+.icp-faq-item.is-open .icp-faq-plus{transform:rotate(45deg);background:var(--ak-rose);color:#fff}
+.icp-faq-a{display:none;padding:0 26px 22px;font-size:15.2px;color:var(--ak-muted);line-height:1.68}
+.icp-faq-item.is-open .icp-faq-a{display:block}
+.icp-contact-band{background:linear-gradient(180deg,#fff 0%,#fff 50%,var(--ak-navy) 50%,var(--ak-navy) 100%);padding:48px 0 64px}
+.icp-contact-card{background:#fff;border-radius:20px;box-shadow:0 32px 90px rgba(16,33,54,0.16);border:1px solid var(--ak-border);padding:44px;display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+.icp-contact-card h2{font-size:clamp(25.6px,2.7vw,33.6px);margin-bottom:12px}
+.icp-info-list{display:grid;gap:12px;margin-top:20px}
+.icp-info-item{padding:12px 14px;border-radius:12px;background:var(--ak-bg-soft);border:1px solid var(--ak-border);font-size:14.4px}
+.icp-info-item strong{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ak-plum);margin-bottom:2px}
+.icp-info-item span{color:var(--ak-muted)}
+.icp-form-msg{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--ak-mint-soft);border:1px solid var(--ak-mint-border);font-size:14.4px;color:#165e55;display:none}
+.icp-form-msg.is-visible{display:block}
+.icp-sec-disclaimer{text-align:center;color:rgba(255,255,255,0.72);font-size:12.5px;margin-top:28px}
+.icp-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ak-navy);color:#fff;padding:12px 20px;border-radius:var(--ak-radius-pill);font-size:13.5px;font-weight:600;box-shadow:0 16px 40px rgba(16,33,54,0.28);opacity:0;pointer-events:none;transition:opacity 0.25s ease,transform 0.25s ease;z-index:9999}
+.icp-toast.is-show{opacity:1;transform:translateX(-50%) translateY(0)}
+.icp-cart-trigger{display:inline-flex;align-items:center;gap:8px;background:var(--ak-navy);color:#fff;border:0;border-radius:var(--ak-radius-pill);padding:8px 16px;font-family:var(--ak-font-head);font-size:13px;font-weight:700;cursor:pointer}
+.icp-cart-trigger:hover{background:var(--ak-rose)}
+.icp-cart-count{background:rgba(255,255,255,0.22);color:#fff;border-radius:var(--ak-radius-pill);padding:1px 8px;font-size:12px;font-weight:800}
+.icp-float-pay{position:fixed;right:20px;bottom:22px;z-index:9990;display:none;align-items:center;gap:10px;background:var(--ak-rose);color:#fff;border:0;border-radius:var(--ak-radius-pill);padding:13px 20px;font-family:var(--ak-font-head);font-size:14px;font-weight:800;box-shadow:0 16px 40px rgba(240,123,26,0.4);cursor:pointer}
+.icp-float-pay.is-show{display:inline-flex}
+.icp-float-pay:hover{background:#d9690e}
+.icp-drawer-bg{position:fixed;inset:0;background:rgba(18,69,93,0.56);backdrop-filter:blur(4px);z-index:10000;display:none;justify-content:flex-end}
+.icp-drawer-bg.is-open{display:flex}
+.icp-drawer{width:min(440px,100%);height:100%;background:#fff;box-shadow:-12px 0 40px rgba(18,69,93,0.24);display:flex;flex-direction:column}
+.icp-drawer__head{padding:20px 24px;border-bottom:1px solid var(--ak-border);display:flex;align-items:center;justify-content:space-between}
+.icp-drawer__head h3{font-size:19px;margin:0;color:var(--ak-plum)}
+.icp-xbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--ak-border);background:var(--ak-mist);color:var(--ak-plum);font-size:18px;cursor:pointer;display:grid;place-items:center;line-height:1}
+.icp-drawer__ship{margin:14px 24px 0;background:var(--ak-mint-soft);border:1px solid var(--ak-mint-border);color:#165e55;border-radius:10px;padding:10px 14px;font-size:12.8px;font-weight:700}
+.icp-drawer__body{flex:1;overflow-y:auto;padding:14px 24px}
+.icp-cart-empty{text-align:center;padding:36px 12px;color:var(--ak-muted);font-size:14.5px}
+.icp-cart-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--ak-border)}
+.icp-cart-thumb{width:58px;height:58px;border-radius:10px;background:var(--ak-mist);padding:6px;display:grid;place-items:center;flex-shrink:0}
+.icp-cart-thumb img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.icp-cart-meta{flex:1;min-width:0}
+.icp-cart-meta strong{display:block;font-family:var(--ak-font-head);font-size:14.5px;color:var(--ak-plum)}
+.icp-cart-meta span{display:block;font-size:12.5px;color:var(--ak-muted)}
+.icp-cart-controls{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.icp-qty{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ak-border-strong);border-radius:8px;padding:3px}
+.icp-qty button{width:26px;height:26px;border:0;background:var(--ak-mist);border-radius:6px;font-weight:800;color:var(--ak-plum);cursor:pointer}
+.icp-qty span{font-size:13px;font-weight:700;min-width:18px;text-align:center}
+.icp-remove-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#dc2626;padding:2px 4px;font-size:11.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.icp-remove-btn:hover{color:#b91c1c}
+.icp-clear-row{display:flex;justify-content:flex-end;margin-top:8px}
+.icp-clear-btn{border:0;background:transparent;color:var(--ak-muted);font-size:12px;font-weight:600;cursor:pointer;padding:4px 2px;text-decoration:underline;text-underline-offset:2px}
+.icp-clear-btn:hover{color:#dc2626}
+.icp-hdr-links{display:flex!important;align-items:center;gap:22px;list-style:none;margin:0 0 0 18px;padding:0;flex-wrap:nowrap;flex-shrink:0}
+.icp-hdr-links a{text-decoration:none;color:inherit;font-size:14px;font-weight:500;white-space:nowrap;opacity:.88;transition:color .2s,opacity .2s}
+.icp-hdr-links a:hover{color:#1f789f;opacity:1}
+header header-menu{flex:0 0 auto!important;width:auto!important;min-width:auto!important}
+@media (max-width:989px){.icp-hdr-links{display:none!important}}
+.icp-upsell{margin-top:16px;padding:14px;border-radius:12px;background:var(--ak-bg-soft);border:1px dashed var(--ak-border-strong)}
+.icp-upsell-title{font-family:var(--ak-font-head);font-size:12.5px;font-weight:800;color:var(--ak-plum);margin-bottom:10px}
+.icp-upsell-row{display:flex;flex-wrap:wrap;gap:8px}
+.icp-upsell-btn{border:1px solid var(--ak-border-strong);background:#fff;color:var(--ak-plum);border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.icp-upsell-btn:hover{border-color:var(--ak-indigo);color:var(--ak-indigo)}
+.icp-drawer__foot{padding:18px 24px 24px;border-top:1px solid var(--ak-border);background:var(--ak-bg-soft)}
+.icp-sum-row{display:flex;justify-content:space-between;font-size:14.5px;color:var(--ak-muted);margin-bottom:6px}
+.icp-sum-row--total{font-family:var(--ak-font-head);font-size:18px;font-weight:800;color:var(--ak-plum);padding-top:10px;margin-top:8px;border-top:1.5px solid var(--ak-border);margin-bottom:14px}
+.icp-drawer__hint{font-size:12px;color:var(--ak-muted);text-align:center;margin-top:10px;line-height:1.45}
+@media (max-width:1024px){.icp-hero__grid,.icp-zz-row,.icp-finder-card,.icp-measure-grid,.icp-contact-card{grid-template-columns:1fr;gap:34px}
+.icp-zz-row--reverse .icp-zz-media{order:0}
+.icp-hero__float{position:static;margin-top:16px;max-width:100%}
+.icp-specs-grid,.icp-steps-row,.icp-specs-kv{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){.icp-wrap{padding:0 16px}
+.icp-section{padding:56px 0}
+.icp-video-band{padding:52px 0 52px;background:var(--ak-bg-soft)}
+.icp-topbar{background:#1f789f;font-size:11.5px;padding:7px 12px}
+.icp-hero{background:#ffffff;color:var(--ak-ink);padding:18px 0 32px;border-bottom:1px solid var(--ak-border)}
+.icp-hero::before{display:none}
+.icp-hero__grid{gap:18px}
+.icp-hero__visual{order:-1}
+.icp-hero__frame{aspect-ratio:16 / 10;border-radius:14px;border:1px solid var(--ak-border);box-shadow:0 12px 32px rgba(18,69,93,0.1);background:var(--ak-mist)}
+.icp-hero__float{position:absolute;left:10px;bottom:10px;margin-top:0;padding:6px 10px 6px 6px;gap:8px;border-radius:10px;max-width:calc(100%  -  20px);background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(18,69,93,0.16)}
+.icp-hero__float-img{width:42px;height:42px;padding:3px;border-radius:8px}
+.icp-hero__float-sku{font-size:9.5px}
+.icp-hero__float-title{font-size:12px;margin:0}
+.icp-hero__float-price{font-size:11px}
+.icp-hero__pill{display:none}
+.icp-hero h1{color:var(--ak-plum);font-size:26px;line-height:1.18;margin-bottom:10px}
+.icp-hero h1 span{color:var(--ak-indigo)}
+.icp-hero__lead{color:var(--ak-muted);font-size:14px;line-height:1.55;margin-bottom:16px}
+.icp-hero__ctas{gap:10px;margin-bottom:16px}
+.icp-hero__ctas .icp-btn{flex:1 1 auto;padding:12px 14px;font-size:14px}
+.icp-hero__ctas .icp-btn--glass{background:var(--ak-mist);color:var(--ak-indigo);border-color:#c2dde9}
+.icp-hero__meta{grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-top:0;border-radius:12px;background:var(--ak-bg-soft);border:1px solid var(--ak-border)}
+.icp-hero__stat strong{color:var(--ak-plum);font-size:13.5px}
+.icp-hero__stat span{color:var(--ak-muted);font-size:11px}
+.icp-btn{white-space:normal;text-align:center;max-width:100%;padding:13px 20px}
+.icp-video-tabs{display:flex;width:100%;flex-wrap:wrap}
+.icp-video-tabs button{flex:1 1 auto;padding:9px 12px;font-size:12.5px}
+.icp-adv-grid,.icp-mask-grid,.icp-care-grid,.icp-measure-pair,.icp-row-2,.icp-specs-grid,.icp-steps-row,.icp-specs-kv{grid-template-columns:1fr}
+.icp-specs-band{padding:34px 22px}
+.icp-specs-band__head{flex-direction:column;align-items:flex-start}
+.icp-finder-card,.icp-contact-card{padding:24px 18px}
+.icp-table-card{padding:20px 16px}
+.icp-thumbs{grid-template-columns:repeat(3,1fr)}
+.icp-cart-item{gap:10px;padding:12px 0;align-items:center}
+.icp-cart-thumb{width:50px;height:50px}
+.icp-cart-meta strong{font-size:13.5px;line-height:1.3}
+.icp-cart-meta span{font-size:11.5px}
+.icp-cart-controls{align-items:flex-end;gap:4px}
+.icp-qty{gap:5px;padding:2px}
+.icp-qty button{width:24px;height:24px;font-size:14px}
+}
+</style>
+<div class="icp-ak" id="icp-ak-{{ section.id }}">
+{% if section.settings.show_topbar %}
+<div class="icp-topbar">
+<strong>FREE US Shipping</strong> &middot; Estimated 3&ndash;5 business days
+<span class="icp-sep">|</span>
+US Market (USD) &middot; 1-Year Limited Warranty &middot; Official <strong>ICARE-PET</strong> Store
+</div>
+{% endif %}
+<section class="icp-hero">
+<div class="icp-wrap icp-hero__grid">
+<div>
+<div class="icp-hero__pill">
+<span class="icp-hero__dot" aria-hidden="true"></span>
+ICARE-PET &middot; ICP-PNB5 Portable Mesh Nebulizer
+</div>
+<h1>Helping Your Pets <span>Breathe Easy</span> at Home</h1>
+<p class="icp-hero__lead">A whisper-quiet, rechargeable handheld nebulizer built for cats and dogs. Turn vet-prescribed liquid medication into a fine mist delivered through soft, clear silicone masks &mdash; without clinic stress.</p>
+<div class="icp-hero__ctas">
+<button type="button" class="icp-btn icp-btn--accent" data-add="ICP-PNB5">Add Nebulizer &middot; $65.00</button>
+<a href="#icp-finder" class="icp-btn icp-btn--glass">Find My Pet's Mask Size &rarr;</a>
+</div>
+<div class="icp-hero__meta">
+<div class="icp-hero__stat"><strong>3.0 &plusmn; 0.5 &micro;m</strong><span>Fine Aerosol MMAD</span></div>
+<div class="icp-hero__stat"><strong>&le; 50 dBA</strong><span>Calm &amp; Quiet Mist</span></div>
+<div class="icp-hero__stat"><strong>Free US Ship</strong><span>3&ndash;5 Business Days</span></div>
+</div>
+</div>
+<div class="icp-hero__visual">
+<div class="icp-hero__frame">
+{% if section.settings.hero_image != blank %}
+<img src="{{ section.settings.hero_image | image_url: width: 1600 }}" alt="Calm ragdoll cat receiving nebulizer therapy at home wearing the transparent ICARE-PET ICP-MK01 mask" />
+{% else %}
+<img src="{{ media_base }}/hero-cat.jpg" alt="Calm ragdoll cat receiving nebulizer therapy at home wearing the transparent ICARE-PET ICP-MK01 mask" />
+{% endif %}
+</div>
+</div>
+</div>
+</section>
+<section id="icp-videos" class="icp-video-band">
+<div class="icp-wrap">
+<div class="icp-sec-head" style="margin-bottom:36px;">
+<span class="icp-eyebrow icp-eyebrow--indigo">Real-Life Demonstrations</span>
+<h2>See It in Action</h2>
+<p>Watch calm, real-life nebulizer demo videos for cats (<strong>ICP-MK01</strong>) and dogs (<strong>ICP-MK02</strong>).</p>
+<div class="icp-video-tabs" role="tablist" aria-label="Select pet demo">
+<button type="button" data-gal="cat" aria-pressed="true">Cat &middot; Small ICP-MK01</button>
+<button type="button" data-gal="dog" aria-pressed="false">Dog &middot; Medium ICP-MK02</button>
+</div>
+</div>
+<div class="icp-video-shell">
+<figure style="margin:0;">
+<div class="icp-gal-stage">
+<img data-gal-img src="{{ media_base }}/usage-cat.jpg" alt="" style="display:none;" />
+<video data-gal-vid src="{{ cat_video_url }}" poster="{{ media_base }}/usage-cat.jpg" controls autoplay loop muted playsinline></video>
+<span data-gal-tag class="icp-gal-tag">Demo Video</span>
+</div>
+<figcaption data-gal-cap class="icp-gal-cap"></figcaption>
+</figure>
+<div class="icp-thumbs" data-gal-thumbs></div>
+</div>
+<div class="icp-steps-row">
+<div class="icp-step-mini"><div class="icp-step-num">STEP 01</div><h4>Add Medication</h4><p>Open the top cup, pour 1&ndash;8 mL of vet-prescribed solution, and lock the clip firmly.</p></div>
+<div class="icp-step-mini"><div class="icp-step-num">STEP 02</div><h4>Attach Your Mask</h4><p>Connect the right-size mask (ICP-MK01, MK02, or MK03) securely to the nebulizer outlet.</p></div>
+<div class="icp-step-mini"><div class="icp-step-num">STEP 03</div><h4>Gently Seal</h4><p>Bring the soft silicone rim over your pet's nose tip and mouth, leaving vent holes uncovered.</p></div>
+<div class="icp-step-mini"><div class="icp-step-num">STEP 04</div><h4>Press &amp; Breathe</h4><p>Press power (3 mist speeds) and let your pet breathe calmly until the dose finishes.</p></div>
+</div>
+</div>
+</section>
+<section id="icp-advantages" class="icp-section">
+<div class="icp-wrap">
+<div class="icp-sec-head">
+<span class="icp-eyebrow">Why ICARE-PET</span>
+<h2>Advantages</h2>
+<p>Thoughtful respiratory engineering designed to keep nervous pets calm and give pet parents effortless daily routines.</p>
+</div>
+<div class="icp-adv-grid">
+<article class="icp-adv-card">
+<div class="icp-adv-icon icp-adv-icon--rose" aria-hidden="true">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+</div>
+<h3>Efficient &amp; Gentle Mist Delivery</h3>
+<p>High-frequency vibrating mesh atomizes prescribed liquid medicine into fine <strong>3.0 &plusmn; 0.5 &micro;m</strong> particles at over 0.2 mL/min, verified per ISO 27427.</p>
+</article>
+<article class="icp-adv-card">
+<div class="icp-adv-icon icp-adv-icon--indigo" aria-hidden="true">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+</div>
+<h3>Comfort-Focused Silicone Fit</h3>
+<p>Clear, soft-rimmed silicone masks in three official sizes (<strong>ICP-MK01</strong>, <strong>MK02</strong>, <strong>MK03</strong>) cushion delicate fur while letting you see mist inhalation clearly.</p>
+</article>
+<article class="icp-adv-card">
+<div class="icp-adv-icon icp-adv-icon--mint" aria-hidden="true">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"/><line x1="22" y1="11" x2="22" y2="13"/><path d="M6 12h6"/></svg>
+</div>
+<h3>Easy to Use Anywhere</h3>
+<p>Featherweight (~98 g) and cordless with USB-C charging, ~90-minute battery life, 3 adjustable mist rates, auto-off protection, and a 3-minute Self-Cleaning Mode.</p>
+</article>
+</div>
+</div>
+</section>
+<section id="icp-product" class="icp-section icp-section--soft">
+<div class="icp-wrap">
+<div class="icp-zigzag">
+<div class="icp-zz-row">
+<div class="icp-zz-media icp-zz-media--stage">
+<img src="{{ media_base }}/hero-device.png" alt="ICARE-PET ICP-PNB5 portable mesh nebulizer attached to ICP-MK01 small mask" />
+<div class="icp-zz-cap">ICP-PNB5 handheld unit paired with Small ICP-MK01 mask</div>
+</div>
+<div class="icp-zz-copy">
+<span class="icp-eyebrow icp-eyebrow--indigo">Portable Mesh Nebulizer</span>
+<h2>Compact, Quiet &amp; Built Specifically for Pets</h2>
+<p>Skip bulky, noisy compressor tubes. The <strong>ICARE-PET ICP-PNB5</strong> fits right in your palm so you can treat your cat or dog calmly on the couch, bed, or carrier.</p>
+<div class="icp-pill-row">
+<span class="icp-pill">MMAD 3.0 &plusmn; 0.5 &micro;m</span>
+<span class="icp-pill">8 mL Medication Cup</span>
+<span class="icp-pill">3 Mist Rates</span>
+<span class="icp-pill">~98 g &middot; USB-C</span>
+</div>
+<div class="icp-price-block">
+<span class="icp-price-now">$65.00 <small style="font-size:14.4px;color:#5e7086;font-weight:600">USD</small></span>
+<span class="icp-price-note">Free US Shipping &middot; 3&ndash;5 Days</span>
+</div>
+<div class="icp-btn-row">
+<button type="button" class="icp-btn icp-btn--primary" data-add="ICP-PNB5">Add Nebulizer &middot; $65</button>
+<a href="#icp-masks" class="icp-btn icp-btn--outline">Explore 3 Mask Sizes</a>
+</div>
+<div class="icp-sku-hint">SKU: <strong>ICP-PNB5</strong> &middot; 1-Year Limited Warranty</div>
+</div>
+</div>
+<div class="icp-zz-row icp-zz-row--reverse">
+<div class="icp-zz-media icp-zz-media--photo">
+<img src="{{ media_base }}/usage-cat.jpg" alt="Ragdoll cat calmly breathing fine mist inside the transparent small ICP-MK01 mask" />
+</div>
+<div class="icp-zz-copy">
+<span class="icp-eyebrow">Feline-Friendly Care</span>
+<h2>Gentle on Sensitive Cats &amp; Kittens</h2>
+<p>Our whisper-quiet nebulizer pairs with the compact <strong>ICP-MK01 Small Mask</strong> (4.5 cm diameter, 14 cm opening circumference) for a cozy seal around delicate feline faces.</p>
+<ul class="icp-check-list">
+<li><span class="icp-check-dot" aria-hidden="true">&#10003;</span><span>Clear dome lets you confirm mist density and normal breathing in real time</span></li>
+<li><span class="icp-check-dot" aria-hidden="true">&#10003;</span><span>Low-noise operation (&le; 50 dBA) helps minimize stress during sessions</span></li>
+<li><span class="icp-check-dot" aria-hidden="true">&#10003;</span><span>Flat-faced or large cats (Persians, Maine Coons) can step up to Medium ICP-MK02</span></li>
+</ul>
+<button type="button" class="icp-btn icp-btn--outline" data-add="ICP-MK01">Add Small Mask (ICP-MK01) &middot; $28</button>
+</div>
+</div>
+<div class="icp-zz-row">
+<div class="icp-zz-media icp-zz-media--photo">
+<img src="{{ media_base }}/usage-dog-start.jpg" alt="Gentle introduction of the transparent medium ICP-MK02 mask to a calm dog" />
+</div>
+<div class="icp-zz-copy">
+<span class="icp-eyebrow icp-eyebrow--mint">Canine Muzzle Fit</span>
+<h2>Engineered for Real Dog Muzzles &mdash; Short or Long</h2>
+<p>Dogs only need the <strong>front nose tip and mouth</strong> to enter the mask opening. Longer snouts do <strong>not</strong> need to fit all the way to the bottom of the cup.</p>
+<ul class="icp-check-list">
+<li><span class="icp-check-dot" aria-hidden="true">&#10003;</span><span><strong>ICP-MK02 Medium:</strong> 30 cm opening circ. &middot; 9 cm diameter &middot; 11 cm depth</span></li>
+<li><span class="icp-check-dot" aria-hidden="true">&#10003;</span><span><strong>ICP-MK03 Large:</strong> 33 cm opening circ. &middot; 11 cm diameter &middot; 12.5 cm depth</span></li>
+<li><span class="icp-check-dot" aria-hidden="true">&#10003;</span><span>Built-in ventilation valves &mdash; keep holes uncovered during treatment</span></li>
+</ul>
+<a href="#icp-finder" class="icp-btn icp-btn--primary">Check My Dog's Size &rarr;</a>
+</div>
+</div>
+<div class="icp-zz-row icp-zz-row--reverse">
+<div class="icp-zz-media icp-zz-media--white">
+<img src="{{ media_base }}/masks-all.jpg" alt="Side-by-side comparison of all three official transparent ICARE-PET silicone pet masks" />
+<div class="icp-zz-cap">Official ICARE-PET mask lineup: ICP-MK02 (M) &middot; ICP-MK03 (L) &middot; ICP-MK01 (S)</div>
+</div>
+<div class="icp-zz-copy">
+<span class="icp-eyebrow icp-eyebrow--indigo">Modular &amp; Hygienic</span>
+<h2>Three Official Sizes, One Easy-Clean System</h2>
+<p>Assign each pet their own dedicated silicone mask. Every mask snaps onto the same <strong>ICP-PNB5</strong> main unit for effortless replacement and single-pet hygiene.</p>
+<ul class="icp-check-list">
+<li><span class="icp-check-dot" aria-hidden="true">&#10003;</span><span>Dedicated single-pet masks reduce cross-contamination risk</span></li>
+<li><span class="icp-check-dot" aria-hidden="true">&#10003;</span><span>Low-residue medication cup (&le; 0.5 mL) with push-button release</span></li>
+<li><span class="icp-check-dot" aria-hidden="true">&#10003;</span><span>3-minute Self-Cleaning Mode helps keep the vibrating mesh clear</span></li>
+</ul>
+<a href="#icp-masks" class="icp-btn icp-btn--outline">Compare All Mask Dimensions</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="icp-section" style="padding-top:64px;padding-bottom:48px;">
+<div class="icp-wrap">
+<div class="icp-specs-band">
+<div class="icp-specs-band__head">
+<div>
+<span class="icp-eyebrow icp-eyebrow--light">Official ICP-PNB5 Specifications</span>
+<h2>Verified Mesh Performance Built for Daily Reliability</h2>
+</div>
+<button type="button" class="icp-btn icp-btn--glass icp-btn--sm" data-specs-toggle aria-expanded="false">View Full Specs +</button>
+</div>
+<div class="icp-specs-grid">
+<div class="icp-spec-stat"><strong>3.0 &plusmn; 0.5 &micro;m</strong><span>Median particle size (MMAD)</span></div>
+<div class="icp-spec-stat"><strong>&gt; 0.2 mL/min</strong><span>Consistent nebulization rate</span></div>
+<div class="icp-spec-stat"><strong>&le; 50 dBA</strong><span>Quiet acoustic output</span></div>
+<div class="icp-spec-stat"><strong>~90 min</strong><span>Battery runtime &amp; recharge</span></div>
+</div>
+<div class="icp-specs-drawer" data-specs-drawer>
+<dl class="icp-specs-kv">
+<div><dt>Model / SKU</dt><dd>ICP-PNB5 (ICP-PNB5C / ICP-PNB5D)</dd></div>
+<div><dt>Oscillation Frequency</dt><dd>110 kHz &plusmn; 10 kHz</dd></div>
+<div><dt>Medication Capacity</dt><dd>8 mL max (1 mL min fill)</dd></div>
+<div><dt>Liquid Residue</dt><dd>&le; 0.5 mL</dd></div>
+<div><dt>Power Supply</dt><dd>3.7V Li-ion or 5V / 1A USB-C</dd></div>
+<div><dt>Auto Power-Off</dt><dd>20 min continuous or low liquid</dd></div>
+<div><dt>Dimensions</dt><dd>Approx. 50 &times; 66 &times; 100 mm</dd></div>
+<div><dt>Weight</dt><dd>Approx. 98 g</dd></div>
+<div><dt>Ingress Protection</dt><dd>IP22 &middot; Type BF applied part</dd></div>
+<div><dt>Performance Standard</dt><dd>Verified per ISO 27427</dd></div>
+<div><dt>Limited Warranty</dt><dd>1 Year (manufacturing defects)</dd></div>
+<div><dt>Drug Compatibility</dt><dd>Not for suspensions or high-viscosity liquids</dd></div>
+</dl>
+<p class="icp-specs-note">For pets only &mdash; not intended for human use. Always use only with veterinarian-prescribed medication and never use Pentamidine Isethionate.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="icp-masks" class="icp-section icp-section--soft">
+<div class="icp-wrap">
+<div class="icp-sec-head" style="margin-bottom:44px;">
+<span class="icp-eyebrow icp-eyebrow--mint">Official Mask Lineup</span>
+<h2>Choose Your Mask Size</h2>
+<p>Compare exact opening diameters, opening circumferences, inner/bottom circumferences, and depths &mdash; in centimeters or inches.</p>
+<div class="icp-unit-bar" role="group" aria-label="Display units">
+<button type="button" data-unit="cm" aria-pressed="true">Centimeters (cm)</button>
+<button type="button" data-unit="in" aria-pressed="false">Inches (in)</button>
+</div>
+</div>
+<div class="icp-mask-grid" data-mask-cards></div>
+<div class="icp-fit-callout">
+<div class="icp-fit-callout__ico" aria-hidden="true">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+</div>
+<p><strong>Official Sizing Rule:</strong> Measure the circumference around the <strong>very front tip</strong> of your pet's muzzle (the loop formed by the nose tip and the mouth beneath it). As long as your pet's mouth and nose tip can enter the mask opening (<strong>&le; opening circumference</strong>), the mask is a fit &mdash; a long snout does <strong>not</strong> need to fit completely inside.</p>
+</div>
+</div>
+</section>
+<section id="icp-finder" class="icp-section">
+<div class="icp-wrap">
+<div class="icp-sec-head">
+<span class="icp-eyebrow">Interactive Fit Check</span>
+<h2>Will It Fit My Pet's Snout?</h2>
+<p>Select a typical breed or enter your pet's front muzzle circumference to instantly match the right official ICARE-PET mask.</p>
+</div>
+<div class="icp-finder-card">
+<form onsubmit="return false" novalidate>
+<div class="icp-field">
+<label>Pet Type</label>
+<div class="icp-seg" role="group" aria-label="Pet type">
+<button type="button" data-species="cat" aria-pressed="true">Cat</button>
+<button type="button" data-species="dog" aria-pressed="false">Dog</button>
+</div>
+</div>
+<div class="icp-field">
+<label for="icp-preset-{{ section.id }}">Quick Pick: Breed or Face Shape <span>(typical front-muzzle size)</span></label>
+<select id="icp-preset-{{ section.id }}" class="icp-select" data-preset></select>
+</div>
+<div class="icp-row-2">
+<div class="icp-field">
+<label for="icp-circ-{{ section.id }}">Front Muzzle Circ. <span data-circ-unit>(cm)</span></label>
+<input id="icp-circ-{{ section.id }}" class="icp-input" data-circ type="number" min="1" max="80" step="0.5" placeholder="e.g. 14" inputmode="decimal" />
+</div>
+<div class="icp-field">
+<label for="icp-len-{{ section.id }}">Snout Length <span data-len-unit>(cm, optional)</span></label>
+<input id="icp-len-{{ section.id }}" class="icp-input" data-len type="number" min="0" max="30" step="0.5" placeholder="e.g. 3" inputmode="decimal" />
+</div>
+</div>
+<div class="icp-field" style="margin-bottom:0;">
+<label>Measurement Units</label>
+<div class="icp-seg" role="group" aria-label="Measurement units">
+<button type="button" data-unit="cm" aria-pressed="true">Centimeters (cm)</button>
+<button type="button" data-unit="in" aria-pressed="false">Inches (in)</button>
+</div>
+</div>
+</form>
+<div>
+<div class="icp-result-panel" data-result aria-live="polite">
+<span class="icp-result-tag">Ready to Match</span>
+<h3>Enter your pet's measurement</h3>
+<p>Pick a breed or type the front muzzle circumference (around the nose tip and mouth) to see your recommended mask and add the matching kit directly to your Shopify cart.</p>
+</div>
+<div class="icp-meter-wrap">
+<div class="icp-meter-title">Official Opening Circumference Scale</div>
+<div class="icp-meter" data-meter aria-hidden="true"></div>
+<div class="icp-meter-legend" data-legend></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="icp-measure" class="icp-section icp-section--soft">
+<div class="icp-wrap">
+<div class="icp-sec-head">
+<span class="icp-eyebrow">Quick 30-Second Check</span>
+<h2>How to Measure Your Pet's Snout</h2>
+<p>Measure the front tip only &mdash; never the middle or base of a long snout.</p>
+</div>
+<div class="icp-measure-grid">
+<ol class="icp-measure-steps">
+<li><span class="icp-m-num">1</span><div><strong>Wrap Around the Very Front Tip</strong><p>Use a soft tape measure around the nose tip and the mouth directly below it. Keep it snug, not tight.</p></div></li>
+<li><span class="icp-m-num">2</span><div><strong>Long Snout? That's Completely Fine</strong><p>Optional length is measured from the nose tip to between the eyes. As long as the front nose and mouth enter the opening, the mask works effectively.</p></div></li>
+<li><span class="icp-m-num">3</span><div><strong>No Soft Tape Measure? Use String</strong><p>Loop a piece of string around the front nose and mouth, pinch where it meets, and lay it along a ruler.</p></div></li>
+<li><span class="icp-m-num">4</span><div><strong>Between Sizes? Size Up Comfortably</strong><p>If your pet's front muzzle sits right near the upper edge of a size, select the next larger mask for a gentler silicone seal.</p></div></li>
+</ol>
+<div>
+<div class="icp-measure-pair">
+<div class="icp-measure-box">
+<svg viewBox="0 0 220 220" role="img" aria-label="Dog muzzle diagram highlighting the front circumference around the nose tip and mouth">
+<image href="{{ media_base }}/measure-dog.jpg" width="220" height="220" />
+<ellipse cx="197" cy="121" rx="8" ry="21" transform="rotate(-14 197 121)" fill="none" stroke="#f07b1a" stroke-width="3.2" stroke-dasharray="5 3" />
+<line x1="176" y1="165" x2="192" y2="144" stroke="#f07b1a" stroke-width="2" />
+<rect x="86" y="166" width="122" height="35" rx="7" fill="rgba(255,255,255,0.95)" stroke="#f8c89c" />
+<text x="147" y="181" text-anchor="middle" font-size="10.2" fill="#e06b0d" font-weight="800">Measure here</text>
+<text x="147" y="194" text-anchor="middle" font-size="9.2" fill="#475569">nose tip &amp; mouth</text>
+</svg>
+<div class="icp-measure-cap">Dog &middot; M (&le; 30 cm) / L (&le; 33 cm)</div>
+</div>
+<div class="icp-measure-box">
+<svg viewBox="0 0 220 220" role="img" aria-label="Cat muzzle diagram highlighting the front circumference around the nose tip and mouth">
+<image href="{{ media_base }}/measure-cat.jpg" width="220" height="220" />
+<ellipse cx="187" cy="147" rx="8" ry="20" transform="rotate(-14 187 147)" fill="none" stroke="#f07b1a" stroke-width="3.2" stroke-dasharray="5 3" />
+<line x1="164" y1="176" x2="179" y2="165" stroke="#f07b1a" stroke-width="2" />
+<rect x="64" y="170" width="122" height="35" rx="7" fill="rgba(255,255,255,0.95)" stroke="#f8c89c" />
+<text x="125" y="185" text-anchor="middle" font-size="10.2" fill="#e06b0d" font-weight="800">Measure here</text>
+<text x="125" y="198" text-anchor="middle" font-size="9.2" fill="#475569">nose tip &amp; mouth</text>
+</svg>
+<div class="icp-measure-cap">Cat &middot; Small (&le; 14 cm)</div>
+</div>
+</div>
+<p class="icp-zz-cap">Match the dashed loop measurement against opening circumference: S &le; 14 cm &middot; M &le; 30 cm &middot; L &le; 33 cm.</p>
+</div>
+</div>
+<div class="icp-table-card">
+<div class="icp-table-head">
+<h3>Typical Sizes by Breed &amp; Face Shape</h3>
+<div class="icp-filter-pills" role="group" aria-label="Filter breed table">
+<button type="button" data-filter="all" aria-pressed="true">All Pets</button>
+<button type="button" data-filter="cat" aria-pressed="false">Cats</button>
+<button type="button" data-filter="dog" aria-pressed="false">Dogs</button>
+</div>
+</div>
+<div class="icp-table-scroll">
+<table class="icp-table" data-breed-table>
+<thead><tr><th>Pet / Face Type</th><th>Typical Front Muzzle Circ.</th><th>Typical Length</th><th>Suggested Official Mask</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="icp-table-note"><strong>Note:</strong> Values above are approximate front-muzzle averages (around the nose tip and mouth). Always measure your individual pet. Use the nebulizer strictly with veterinarian-prescribed liquid medications.</p>
+</div>
+</div>
+</section>
+<section class="icp-section">
+<div class="icp-wrap">
+<div class="icp-sec-head">
+<span class="icp-eyebrow icp-eyebrow--indigo">Vet-Guided Home Therapy</span>
+<h2>Designed for Calm Daily Routines</h2>
+<p>Three practical ways pet owners and clinics integrate the ICARE-PET ICP-PNB5 into respiratory care plans.</p>
+</div>
+<div class="icp-care-grid">
+<article class="icp-care-card"><span class="icp-care-card__tag">Feline Care</span><h3>Feline Asthma &amp; Sensitive Airways</h3><p>Quiet vibrating-mesh misting paired with the compact ICP-MK01 clear mask allows gentle breathing sessions without startling sound-sensitive cats.</p><div class="icp-care-card__foot">Recommended Pairing: ICP-PNB5 + ICP-MK01 ($93)</div></article>
+<article class="icp-care-card"><span class="icp-care-card__tag">Canine Care</span><h3>Upper &amp; Lower Airway Support</h3><p>Soft, wide-opening canine masks (ICP-MK02 and ICP-MK03) comfortably enclose the nose tip and mouth for small, medium, and large dog breeds.</p><div class="icp-care-card__foot">Recommended Pairing: ICP-PNB5 + MK02/MK03</div></article>
+<article class="icp-care-card"><span class="icp-care-card__tag">Home &amp; Travel</span><h3>Cordless Nighttime &amp; Carrier Sessions</h3><p>Weighing roughly 98 g with USB-C recharging and auto power-off, the unit travels effortlessly in a pet bag with zero air hose or noisy desk compressor.</p><div class="icp-care-card__foot">Free US Delivery &middot; 3&ndash;5 Business Days</div></article>
+</div>
+</div>
+</section>
+<section id="icp-faq" class="icp-section icp-section--soft">
+<div class="icp-wrap">
+<div class="icp-sec-head">
+<span class="icp-eyebrow">Helpful Answers</span>
+<h2>Frequently Asked Questions</h2>
+<p>Everything you need to know about mask sizing, medication compatibility, cleaning, and US shipping.</p>
+</div>
+<div class="icp-faq-list" data-faq-list>
+<div class="icp-faq-item is-open">
+<button type="button" class="icp-faq-q" aria-expanded="true"><span>How do I know which ICARE-PET mask size fits my pet?</span><span class="icp-faq-plus" aria-hidden="true">+</span></button>
+<div class="icp-faq-a">Measure the circumference around the very front tip of your pet's muzzle &mdash; right over the nose tip and the mouth beneath it. As long as that front circumference is &le; the mask's opening circumference (S: &le; 14 cm, M: &le; 30 cm, L: &le; 33 cm), the mask fits. Dogs with long snouts do <strong>not</strong> need their entire muzzle to reach the back of the mask.</div>
+</div>
+<div class="icp-faq-item">
+<button type="button" class="icp-faq-q" aria-expanded="false"><span>What are the exact differences between ICP-MK01, ICP-MK02, and ICP-MK03?</span><span class="icp-faq-plus" aria-hidden="true">+</span></button>
+<div class="icp-faq-a"><strong>ICP-MK01 (Small, $28):</strong> 4.5 cm diameter, 14 cm opening circ., 23 cm inner circ., 7 cm depth. <strong>ICP-MK02 (Medium, $32):</strong> 9 cm diameter, 30 cm opening circ., 23 cm bottom circ., 11 cm depth. <strong>ICP-MK03 (Large, $38):</strong> 11 cm diameter, 33 cm opening circ., 26 cm bottom circ., 12.5 cm depth.</div>
+</div>
+<div class="icp-faq-item">
+<button type="button" class="icp-faq-q" aria-expanded="false"><span>Is the ICP-PNB5 quiet enough for anxious cats and dogs?</span><span class="icp-faq-plus" aria-hidden="true">+</span></button>
+<div class="icp-faq-a">Yes. Operating noise is rated at <strong>&le; 50 dBA</strong> thanks to high-frequency vibrating mesh atomization. Starting on the lowest of the 3 mist rates and letting your pet sniff the mask first helps build calm acceptance.</div>
+</div>
+<div class="icp-faq-item">
+<button type="button" class="icp-faq-q" aria-expanded="false"><span>Can I use any liquid medication in this nebulizer?</span><span class="icp-faq-plus" aria-hidden="true">+</span></button>
+<div class="icp-faq-a">Use only liquid medications prescribed by your veterinarian. Verified per ISO 27427; vibrating mesh nebulizers are <strong>not suitable for suspension formulations or high-viscosity liquids</strong>, and Pentamidine Isethionate is strictly prohibited.</div>
+</div>
+<div class="icp-faq-item">
+<button type="button" class="icp-faq-q" aria-expanded="false"><span>How do I clean the medication cup, main unit, and masks?</span><span class="icp-faq-plus" aria-hidden="true">+</span></button>
+<div class="icp-faq-a">Detach the cup via the push button, rinse with clean water after a 1-minute 1% soap soak, and run the <strong>3-minute Self-Cleaning Mode</strong> with 3&ndash;6 mL of clean water. Air dry completely and never immerse the main unit. Masks are single-pet use.</div>
+</div>
+<div class="icp-faq-item">
+<button type="button" class="icp-faq-q" aria-expanded="false"><span>Where do you ship and how long does delivery take?</span><span class="icp-faq-plus" aria-hidden="true">+</span></button>
+<div class="icp-faq-a">United States market (USD) with <strong>FREE US shipping</strong>. Estimated delivery is <strong>3&ndash;5 business days</strong>.</div>
+</div>
+<div class="icp-faq-item">
+<button type="button" class="icp-faq-q" aria-expanded="false"><span>What warranty comes with ICP-PNB5?</span><span class="icp-faq-plus" aria-hidden="true">+</span></button>
+<div class="icp-faq-a">The main unit includes a <strong>1-Year Limited Warranty</strong> covering manufacturing and workmanship defects when operated and maintained per the manual. Consumables such as masks are excluded.</div>
+</div>
+</div>
+</div>
+</section>
+<section class="icp-contact-band">
+<div class="icp-wrap">
+<div class="icp-contact-card">
+<div>
+<span class="icp-eyebrow">Official Support</span>
+<h2>Ask a Sizing or Product Question</h2>
+<p style="color:var(--ak-muted);">Not sure whether your pet needs ICP-MK01, MK02, or MK03? Share your pet's breed and front-muzzle measurement and our <strong>ICARE-PET</strong> team will help.</p>
+<div class="icp-info-list">
+<div class="icp-info-item"><strong>ICARE-PET Headquarters</strong><span>Add: B32 11/F, WongKing Industrial Building, No.2 Tai Yau Street, KL, HK.</span></div>
+<div class="icp-info-item"><strong>Support Email</strong><span>info@icare-pet.com</span></div>
+<div class="icp-info-item"><strong>US Shipping Policy</strong><span>Free US Shipping (USD) &middot; Estimated 3&ndash;5 business days delivery</span></div>
+</div>
+</div>
+<form data-contact-form>
+<div class="icp-row-2">
+<div class="icp-field"><label for="icp-cname-{{ section.id }}">Your Name *</label><input id="icp-cname-{{ section.id }}" class="icp-input" type="text" required placeholder="e.g. Alex Morgan" /></div>
+<div class="icp-field"><label for="icp-cemail-{{ section.id }}">Email Address *</label><input id="icp-cemail-{{ section.id }}" class="icp-input" type="email" required placeholder="you@example.com" /></div>
+</div>
+<div class="icp-field"><label for="icp-cpet-{{ section.id }}">Pet Breed &amp; Front Muzzle Circ. <span>(optional)</span></label><input id="icp-cpet-{{ section.id }}" class="icp-input" type="text" placeholder="e.g. Cavalier King Charles, 15.5 cm" /></div>
+<div class="icp-field"><label for="icp-cmsg-{{ section.id }}">Your Question *</label><textarea id="icp-cmsg-{{ section.id }}" class="icp-textarea" rows="4" required placeholder="Ask about mask sizing, compatibility, or US shipping…"></textarea></div>
+<button type="submit" class="icp-btn icp-btn--primary icp-btn--full">Send Message to ICARE-PET</button>
+<div class="icp-form-msg" data-form-msg></div>
+</form>
+</div>
+<div class="icp-sec-disclaimer">
+&copy; 2026 ICARE-PET &middot; Add: B32 11/F, WongKing Industrial Building, No.2 Tai Yau Street, KL, HK. &middot; This size guide is for informational purposes only and is not veterinary advice.
+</div>
+</div>
+</section>
+<button type="button" class="icp-float-pay" data-open-cart data-float-pay aria-label="Open checkout">
+<span>Checkout (<span data-float-count>0</span>) &middot; <span data-float-total>$0.00</span></span>
+<span>&rarr;</span>
+</button>
+<div class="icp-drawer-bg" data-cart-drawer role="dialog" aria-modal="true" aria-label="ICARE-PET Checkout">
+<div class="icp-drawer">
+<div class="icp-drawer__head">
+<h3>Order Summary &amp; Checkout</h3>
+<button type="button" class="icp-xbtn" data-close-cart aria-label="Close checkout">&times;</button>
+</div>
+<div class="icp-drawer__ship">Free US Shipping (USD) &middot; Estimated delivery: 3&ndash;5 business days</div>
+<div class="icp-drawer__body" data-cart-items></div>
+<div class="icp-drawer__foot" data-cart-foot style="display:none;">
+<div class="icp-sum-row"><span>Subtotal</span><strong data-sub-total>$0.00</strong></div>
+<div class="icp-sum-row"><span>US Shipping (3&ndash;5 days)</span><strong style="color:#2b9e8f;">FREE</strong></div>
+<div class="icp-sum-row icp-sum-row--total"><span>Total (USD)</span><span data-grand-total>$0.00</span></div>
+<a href="/cart" class="icp-btn icp-btn--accent icp-btn--full" data-checkout-link {% if section.settings.open_checkout_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+Proceed to Payment Page &rarr;
+</a>
+<p class="icp-drawer__hint">Opens Shopify's dedicated secure payment page directly with your selected items.</p>
+</div>
+</div>
+</div>
+<div class="icp-toast" data-toast role="status" aria-live="polite"></div>
+</div>
+<script>
+(function () {
+var root = document.getElementById('icp-ak-{{ section.id }}');
+if (!root) return;
+var ASSET_BASE = {{ media_base | json }}.replace(/\/$/, '');
+var assetUrl = function (file) { return ASSET_BASE + '/' + file; };
+var DOG_VIDEO = {{ dog_video_url | json }};
+var CAT_VIDEO = {{ cat_video_url | json }};
+var VARIANT_IDS = {
+'ICP-PNB5': {{ section.settings.variant_pnb5 | json }},
+'ICP-MK01': {{ section.settings.variant_mk01 | json }},
+'ICP-MK02': {{ section.settings.variant_mk02 | json }},
+'ICP-MK03': {{ section.settings.variant_mk03 | json }}
+};
+var PRODUCTS = {
+'ICP-PNB5': { sku: 'ICP-PNB5', name: 'ICARE-PET Nebulizer Unit', price: 65, img: assetUrl('hero-device.png') },
+'ICP-MK01': { sku: 'ICP-MK01', name: 'Small Mask (S)', price: 28, img: assetUrl('mask-S.jpg') },
+'ICP-MK02': { sku: 'ICP-MK02', name: 'Medium Mask (M)', price: 32, img: assetUrl('mask-M.jpg') },
+'ICP-MK03': { sku: 'ICP-MK03', name: 'Large Mask (L)', price: 38, img: assetUrl('mask-L.jpg') }
+};
+var CART_KEY = 'icare_pet_cart_v1';
+var cart = {};
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}') || {}; } catch (e) { cart = {}; }
+var MASK_SPECS = [
+{ id: 'S', model: 'ICP-MK01', price: 28, name: 'Small',  photoScale: 62,  diameter: 4.5, openingCirc: 14, baseLabel: 'Inner circumference',  baseCirc: 23, depth: 7,    forText: 'Cats, kittens & toy-breed puppies' },
+{ id: 'M', model: 'ICP-MK02', price: 32, name: 'Medium', photoScale: 86,  diameter: 9,   openingCirc: 30, baseLabel: 'Bottom circumference', baseCirc: 23, depth: 11,   forText: 'Large & flat-faced cats, small-to-medium dogs' },
+{ id: 'L', model: 'ICP-MK03', price: 38, name: 'Large',  photoScale: 100, diameter: 11,  openingCirc: 33, baseLabel: 'Bottom circumference', baseCirc: 26, depth: 12.5, forText: 'Medium-to-large & broad-muzzled dogs' }
+];
+var SNOUT_MIN = 8;
+var MASKS = MASK_SPECS.map(function (m, i, arr) {
+return Object.assign({}, m, { minCirc: i === 0 ? SNOUT_MIN : arr[i - 1].openingCirc, maxCirc: m.openingCirc });
+});
+var PRESETS = {
+cat: [
+['Kitten (under 6 months)', 9, 2],
+['Adult cat, average face', 12, 3],
+['Persian / Exotic (flat face)', 14.5, 1.5],
+['Maine Coon / large cat', 15.5, 4]
+],
+dog: [
+['Chihuahua / Yorkie', 10, 3],
+['Dachshund (narrow tapered snout)', 13.5, 7],
+['Cavalier King Charles', 15.5, 5],
+['Shih Tzu', 16, 2.5],
+['Beagle', 19, 8],
+['Pug / French Bulldog (flat face)', 20, 2],
+['Border Collie / Australian Shepherd', 20, 9],
+['Cocker Spaniel', 20, 9],
+['Labrador / Golden Retriever', 25, 11],
+['German Shepherd', 26, 13],
+['Rottweiler / Mastiff (broad muzzle)', 31.5, 9],
+['Great Dane / St. Bernard (giant breed)', 35, 12]
+]
+};
+var VIDEOS = {
+  cat: { key: 'cat', label: 'Cat · ICP-MK01', src: CAT_VIDEO, thumb: assetUrl('usage-cat.jpg'), tag: 'Demo Video · Cat ICP-MK01', cap: 'Introducing the compact small ICP-MK01 mask to the cat\'s nose and maintaining a relaxed seal with visible mist.' },
+  dog: { key: 'dog', label: 'Dog · ICP-MK02', src: DOG_VIDEO, thumb: assetUrl('usage-dog-start.jpg'), tag: 'Demo Video · Dog ICP-MK02', cap: 'Bringing the medium ICP-MK02 mask gently to the dog\'s nose, sealing smoothly, and calm therapy with fine mist inside.' }
+};
+var SCALE_MIN = 6, SCALE_MAX = 40;
+var state = { species: 'cat', unit: 'cm', breedFilter: 'all', galKey: 'cat' };
+var qs = function (s) { return root.querySelector(s); };
+var qsa = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+var toCm = function (v) { return state.unit === 'in' ? v * 2.54 : v; };
+var fromCm = function (v) { return state.unit === 'in' ? +(v / 2.54).toFixed(1) : v; };
+var fmt = function (cm) { return state.unit === 'in' ? (cm / 2.54).toFixed(1) + '″' : cm + ' cm'; };
+function showToast(msg) {
+var t = qs('[data-toast]');
+if (!t) return;
+t.textContent = msg;
+t.classList.add('is-show');
+clearTimeout(showToast._timer);
+showToast._timer = setTimeout(function () { t.classList.remove('is-show'); }, 2600);
+}
+function evaluate(circ, len) {
+var match = MASKS.find(function (m) { return circ >= m.minCirc && circ <= m.maxCirc; });
+if (match) return { level: 'ok', mask: match, partial: len != null && len > match.depth };
+if (circ < MASKS[0].minCirc) return { level: 'warn', mask: MASKS[0], reason: 'tiny' };
+return { level: 'bad', reason: 'big' };
+}
+function renderMasks(recId) {
+var el = qs('[data-mask-cards]');
+if (!el) return;
+el.innerHTML = MASKS.map(function (m) {
+var rec = m.id === recId;
+return '<article class="icp-mask-card ' + (rec ? 'is-recommended' : '') + '">'
++ '<span class="icp-mask-badge">' + (rec ? 'Recommended Fit' : 'Size ' + m.id) + '</span>'
++ '<div class="icp-mask-stage"><img src="' + assetUrl('mask-' + m.id + '.jpg') + '" alt="ICARE-PET ' + m.name + ' mask ' + m.model + '" style="height:' + m.photoScale + '%" /></div>'
++ '<h3>' + m.name + ' Mask (' + m.id + ')</h3>'
++ '<div class="icp-mask-sku">' + m.model + '</div>'
++ '<p class="icp-mask-for">' + m.forText + '</p>'
++ '<div class="icp-mask-specs">'
++ '<div class="icp-mask-spec-row"><span>Diameter</span><strong>' + fmt(m.diameter) + '</strong></div>'
++ '<div class="icp-mask-spec-row"><span>Opening circumference</span><strong>' + fmt(m.openingCirc) + '</strong></div>'
++ '<div class="icp-mask-spec-row"><span>' + m.baseLabel + '</span><strong>' + fmt(m.baseCirc) + '</strong></div>'
++ '<div class="icp-mask-spec-row"><span>Depth</span><strong>' + fmt(m.depth) + '</strong></div>'
++ '</div>'
++ '<div class="icp-mask-foot"><div class="icp-mask-price">$' + m.price + '.00 <small>USD</small></div>'
++ '<button type="button" class="icp-btn icp-btn--primary icp-btn--sm" data-add="' + m.model + '">Add Mask</button></div>'
++ '</article>';
+}).join('');
+}
+function renderMeter(circ) {
+var pct = function (v) { return ((v - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100; };
+var meter = qs('[data-meter]');
+var legend = qs('[data-legend]');
+if (!meter || !legend) return;
+var html = MASKS.map(function (m) {
+return '<div class="icp-meter__zone icp-meter__zone--' + m.id.toLowerCase() + '" style="left:' + pct(m.minCirc) + '%;width:' + (pct(m.maxCirc) - pct(m.minCirc)) + '%"></div>';
+}).join('');
+if (circ != null) {
+var p = Math.max(0, Math.min(100, pct(circ)));
+var edge = p > 80 ? 'edge-r' : (p < 20 ? 'edge-l' : '');
+html += '<div class="icp-meter__pin ' + edge + '" style="left:' + p + '%" data-label="Your pet · ' + fmt(circ) + '"></div>';
+}
+meter.innerHTML = html;
+legend.innerHTML = '<span style="color:#2b9e8f">S (MK01): ' + fmt(MASKS[0].minCirc) + '&ndash;' + fmt(MASKS[0].maxCirc) + '</span>'
++ '<span style="color:#1f789f">M (MK02): ' + fmt(MASKS[1].minCirc) + '&ndash;' + fmt(MASKS[1].maxCirc) + '</span>'
++ '<span style="color:#f07b1a">L (MK03): ' + fmt(MASKS[2].minCirc) + '&ndash;' + fmt(MASKS[2].maxCirc) + '</span>';
+}
+function renderResult() {
+var circInput = qs('[data-circ]');
+var lenInput = qs('[data-len]');
+var panel = qs('[data-result]');
+if (!panel) return;
+var cRaw = parseFloat(circInput.value);
+var lRaw = parseFloat(lenInput.value);
+if (!(cRaw > 0)) {
+panel.className = 'icp-result-panel';
+panel.innerHTML = '<span class="icp-result-tag">Ready to Match</span><h3>Enter your pet\'s measurement</h3><p>Pick a breed or type the front muzzle circumference (around the nose tip and mouth) to see your recommended mask and add the matching kit directly to your Shopify cart.</p>';
+renderMasks(null); renderMeter(null); return;
+}
+var circ = +toCm(cRaw).toFixed(1);
+var len = !isNaN(lRaw) && lRaw >= 0 ? +toCm(lRaw).toFixed(1) : null;
+var e = evaluate(circ, len);
+if (e.level === 'ok') {
+panel.className = 'icp-result-panel is-ok';
+var notes = '';
+if (e.partial) notes += '<div class="icp-result-note"><strong>Long-snout note:</strong> At ' + fmt(len) + ', the full snout is longer than the ' + fmt(e.mask.depth) + ' cup depth &mdash; only the nose tip and mouth need to enter the opening.</div>';
+if (circ < e.mask.maxCirc * 0.58) notes += '<div class="icp-result-note"><strong>Sealing tip:</strong> Press the soft silicone rim gently against the fur to reduce mist escape.</div>';
+panel.innerHTML = '<span class="icp-result-tag">Match Found</span><h3>' + e.mask.name + ' Mask &middot; ' + e.mask.model + '</h3>'
++ '<p>A front muzzle of <strong>' + fmt(circ) + '</strong> fits comfortably inside the <strong>' + fmt(e.mask.openingCirc) + '</strong> opening circumference (' + fmt(e.mask.diameter) + ' diameter) of <strong>' + e.mask.model + '</strong>.</p>'
++ notes
++ '<div class="icp-result-actions">'
++ '<button type="button" class="icp-btn icp-btn--primary icp-btn--sm" data-add="' + e.mask.model + '">Add ' + e.mask.model + ' &middot; $' + e.mask.price + '</button>'
++ '<button type="button" class="icp-btn icp-btn--accent icp-btn--sm" data-add-bundle="' + e.mask.model + '">Add Complete Kit &middot; $' + (65 + e.mask.price) + '</button>'
++ '</div>';
+renderMasks(e.mask.id);
+} else if (e.level === 'warn') {
+panel.className = 'icp-result-panel is-warn';
+panel.innerHTML = '<span class="icp-result-tag">Extra Small Fit</span><h3>Use Small Mask (' + e.mask.model + ') With Care</h3>'
++ '<p>At <strong>' + fmt(circ) + '</strong>, this muzzle is smaller than our typical starting range (' + fmt(MASKS[0].minCirc) + '). Hold the soft rim gently and consult your veterinarian.</p>'
++ '<div class="icp-result-actions"><button type="button" class="icp-btn icp-btn--outline icp-btn--sm" data-add="ICP-MK01">Add ICP-MK01 &middot; $28</button></div>';
+renderMasks('S');
+} else {
+panel.className = 'icp-result-panel is-bad';
+panel.innerHTML = '<span class="icp-result-tag">Above Max Range</span><h3>Exceeds Largest Official Mask</h3>'
++ '<p>At <strong>' + fmt(circ) + '</strong>, the front muzzle circumference is larger than our largest mask opening (<strong>' + fmt(MASKS[2].openingCirc) + '</strong> / ' + fmt(MASKS[2].diameter) + ' diameter on ICP-MK03). Please consult your veterinarian about giant-breed options.</p>';
+renderMasks(null);
+}
+renderMeter(circ);
+}
+function renderPresets() {
+var sel = qs('[data-preset]');
+if (!sel) return;
+sel.innerHTML = '<option value="">Choose a breed or face shape…</option>' + PRESETS[state.species].map(function (p, i) {
+return '<option value="' + i + '">' + p[0] + ' &mdash; about ' + fmt(p[1]) + '</option>';
+}).join('');
+}
+function renderBreedTable() {
+var tbody = qs('[data-breed-table] tbody');
+if (!tbody) return;
+var order = { S: 0, M: 1, L: 2 };
+var dual = function (cm) { return cm + ' cm / ' + (cm / 2.54).toFixed(1) + '″'; };
+var rows = PRESETS.cat.map(function (p) { return { sp: 'cat', label: 'Cat', name: p[0], c: p[1], l: p[2] }; })
+.concat(PRESETS.dog.map(function (p) { return { sp: 'dog', label: 'Dog', name: p[0], c: p[1], l: p[2] }; }));
+if (state.breedFilter !== 'all') rows = rows.filter(function (r) { return r.sp === state.breedFilter; });
+rows = rows.map(function (r) { return Object.assign(r, { ev: evaluate(r.c, r.l) }); })
+.sort(function (a, b) {
+var ra = a.ev.level === 'bad' ? 3 : order[a.ev.mask.id];
+var rb = b.ev.level === 'bad' ? 3 : order[b.ev.mask.id];
+var sp = a.sp === b.sp ? 0 : (a.sp === 'cat' ? -1 : 1);
+return ra - rb || sp || a.c - b.c;
+});
+tbody.innerHTML = rows.map(function (r) {
+var badge = r.ev.level === 'bad'
+? '<span class="icp-status-pill icp-status-pill--bad">Exceeds 33 cm Range</span>'
+: '<span class="icp-status-pill icp-status-pill--' + r.ev.mask.id.toLowerCase() + '">' + r.ev.mask.name + ' &middot; ' + r.ev.mask.model + '</span>';
+return '<tr><td><strong>' + r.label + ':</strong> ' + r.name + '</td><td>' + dual(r.c) + '</td><td>' + dual(r.l) + '</td><td>' + badge + '</td></tr>';
+}).join('');
+}
+function showGallery(key) {
+  state.galKey = key === 'dog' ? 'dog' : 'cat';
+  var otherKey = state.galKey === 'cat' ? 'dog' : 'cat';
+  var cur = VIDEOS[state.galKey];
+  var oth = VIDEOS[otherKey];
+  var img = qs('[data-gal-img]');
+  var vid = qs('[data-gal-vid]');
+  if (img) img.style.display = 'none';
+  if (vid) {
+    vid.style.display = 'block';
+    vid.poster = cur.thumb;
+    if (!vid.getAttribute('src') || vid.getAttribute('src') !== cur.src) vid.src = cur.src;
+    vid.play().catch(function () {});
+  }
+  qs('[data-gal-tag]').textContent = cur.tag;
+  qs('[data-gal-cap]').textContent = cur.cap;
+  var thumbs = qs('[data-gal-thumbs]');
+  thumbs.className = 'icp-thumbs icp-thumbs--two';
+  var playSvg = '<span class="icp-thumb-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>';
+  thumbs.innerHTML = [cur, oth].map(function (v, i) {
+    var active = i === 0;
+    return '<button type="button" aria-pressed="' + active + '" data-switch-vid="' + v.key + '" aria-label="Play ' + v.label + '">'
+      + '<img src="' + v.thumb + '" alt="' + v.label + '" loading="lazy" />'
+      + playSvg
+      + '<span class="icp-thumb-lbl">' + (active ? 'Now Playing · ' : 'Watch · ') + v.label + '</span>'
+      + '</button>';
+  }).join('');
+  qsa('[data-gal]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-gal') === state.galKey)); });
+}
+var isMobileViewport = function () { return window.matchMedia && window.matchMedia('(max-width: 820px)').matches; };
+function getCartEntries() {
+return Object.keys(cart).filter(function (k) { return PRODUCTS[k] && cart[k] > 0; }).map(function (k) { return [k, cart[k]]; });
+}
+function saveCart() {
+try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+}
+function buildCheckoutUrl(entries) {
+var parts = entries.filter(function (pair) { return VARIANT_IDS[pair[0]]; })
+.map(function (pair) { return String(VARIANT_IDS[pair[0]]).trim() + ':' + pair[1]; });
+return parts.length ? '/cart/' + parts.join(',') : '/cart';
+}
+function goDirectToPayment(fallbackToDrawer) {
+var entries = getCartEntries();
+if (entries.length) {
+window.location.href = buildCheckoutUrl(entries);
+return true;
+}
+fetch('/cart.js', { credentials: 'same-origin' })
+.then(function (r) { return r.ok ? r.json() : null; })
+.then(function (data) {
+if (data && data.items && data.items.length) {
+var parts = data.items.map(function (it) { return it.variant_id + ':' + it.quantity; });
+window.location.href = '/cart/' + parts.join(',');
+} else if (fallbackToDrawer) {
+renderCart();
+openCart();
+}
+})
+.catch(function () {
+if (fallbackToDrawer) { renderCart(); openCart(); }
+});
+return false;
+}
+function renderCart() {
+var entries = getCartEntries();
+var totalCount = entries.reduce(function (s, p) { return s + p[1]; }, 0);
+var sub = entries.reduce(function (s, p) { return s + PRODUCTS[p[0]].price * p[1]; }, 0);
+qsa('[data-cart-count]').forEach(function (el) { el.textContent = String(totalCount); });
+if (qs('[data-float-count]')) qs('[data-float-count]').textContent = String(totalCount);
+if (qs('[data-float-total]')) qs('[data-float-total]').textContent = '$' + sub.toFixed(2);
+if (qs('[data-float-pay]')) qs('[data-float-pay]').classList.toggle('is-show', totalCount > 0);
+if (qs('[data-sub-total]')) qs('[data-sub-total]').textContent = '$' + sub.toFixed(2);
+if (qs('[data-grand-total]')) qs('[data-grand-total]').textContent = '$' + sub.toFixed(2);
+var itemsEl = qs('[data-cart-items]');
+var footEl = qs('[data-cart-foot]');
+var linkEl = qs('[data-checkout-link]');
+if (!itemsEl || !footEl) return;
+if (!entries.length) {
+itemsEl.innerHTML = '<div class="icp-cart-empty"><p style="font-weight:700;color:#13394d;margin-bottom:8px;">Your order is empty</p><p>Add the ICP-PNB5 Nebulizer ($65) or a silicone mask ($28&ndash;$38) to open the dedicated Shopify payment page.</p></div>'
++ '<div class="icp-upsell"><div class="icp-upsell-title">Quick Add Official Items</div><div class="icp-upsell-row">'
++ '<button type="button" class="icp-upsell-btn" data-add="ICP-PNB5">+ Nebulizer ($65)</button>'
++ '<button type="button" class="icp-upsell-btn" data-add="ICP-MK01">+ Small S ($28)</button>'
++ '<button type="button" class="icp-upsell-btn" data-add="ICP-MK02">+ Medium M ($32)</button>'
++ '<button type="button" class="icp-upsell-btn" data-add="ICP-MK03">+ Large L ($38)</button>'
++ '</div></div>';
+footEl.style.display = 'none';
+return;
+}
+footEl.style.display = 'block';
+if (linkEl) {
+linkEl.href = buildCheckoutUrl(entries);
+if (isMobileViewport()) {
+linkEl.removeAttribute('target');
+linkEl.innerHTML = 'Pay $' + sub.toFixed(2) + ' &mdash; Go to Payment &rarr;';
+} else {
+if ({{ section.settings.open_checkout_new_tab | json }}) linkEl.setAttribute('target', '_blank');
+linkEl.innerHTML = 'Pay $' + sub.toFixed(2) + ' &mdash; Open Checkout Page &rarr;';
+}
+}
+var hasUnit = cart['ICP-PNB5'] > 0;
+var hasMask = (cart['ICP-MK01'] > 0) || (cart['ICP-MK02'] > 0) || (cart['ICP-MK03'] > 0);
+var upsell = '';
+if (!hasUnit) {
+upsell = '<div class="icp-upsell"><div class="icp-upsell-title">Need the Nebulizer Main Unit?</div><div class="icp-upsell-row"><button type="button" class="icp-upsell-btn" data-add="ICP-PNB5">+ Add ICP-PNB5 Unit ($65.00)</button></div></div>';
+} else if (!hasMask) {
+upsell = '<div class="icp-upsell"><div class="icp-upsell-title">Add a Silicone Pet Mask</div><div class="icp-upsell-row">'
++ '<button type="button" class="icp-upsell-btn" data-add="ICP-MK01">+ Small MK01 ($28)</button>'
++ '<button type="button" class="icp-upsell-btn" data-add="ICP-MK02">+ Medium MK02 ($32)</button>'
++ '<button type="button" class="icp-upsell-btn" data-add="ICP-MK03">+ Large MK03 ($38)</button>'
++ '</div></div>';
+}
+itemsEl.innerHTML = entries.map(function (pair) {
+var sku = pair[0], q = pair[1], p = PRODUCTS[sku];
+return '<div class="icp-cart-item">'
++ '<div class="icp-cart-thumb"><img src="' + p.img + '" alt="' + p.name + '" /></div>'
++ '<div class="icp-cart-meta"><strong>' + p.name + '</strong><span>' + p.sku + ' &middot; $' + p.price + '.00 USD</span></div>'
++ '<div class="icp-cart-controls">'
++ '<div class="icp-qty">'
++ '<button type="button" data-q="-1" data-sku="' + sku + '" aria-label="Decrease">&minus;</button>'
++ '<span>' + q + '</span>'
++ '<button type="button" data-q="1" data-sku="' + sku + '" aria-label="Increase">+</button>'
++ '</div>'
++ '<button type="button" class="icp-remove-btn" data-remove="' + sku + '" aria-label="Remove ' + p.name + '">'
++ '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'
++ '<span>Remove</span></button>'
++ '</div></div>';
+}).join('')
++ '<div class="icp-clear-row"><button type="button" class="icp-clear-btn" data-clear-cart>Clear all items</button></div>'
++ upsell;
+}
+function openCart() { var bg = qs('[data-cart-drawer]'); if (bg) bg.classList.add('is-open'); }
+function closeCart() { var bg = qs('[data-cart-drawer]'); if (bg) bg.classList.remove('is-open'); }
+function addToShopifyCart(items) {
+items.forEach(function (i) {
+if (PRODUCTS[i.sku]) cart[i.sku] = (cart[i.sku] || 0) + (i.qty || 1);
+});
+saveCart();
+renderCart();
+openCart();
+showToast('Added to order — click Pay to open Checkout');
+var payload = items.filter(function (i) { return VARIANT_IDS[i.sku]; })
+.map(function (i) { return { id: Number(VARIANT_IDS[i.sku]), quantity: i.qty || 1 }; });
+if (payload.length) {
+fetch('/cart/add.js', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ items: payload })
+}).catch(function () {});
+}
+}
+qsa('[data-species]').forEach(function (btn) {
+btn.addEventListener('click', function () {
+state.species = btn.getAttribute('data-species');
+qsa('[data-species]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+renderPresets();
+});
+});
+qsa('[data-unit]').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var nextUnit = btn.getAttribute('data-unit');
+if (state.unit === nextUnit) return;
+var ci = qs('[data-circ]'), li = qs('[data-len]');
+var cVal = parseFloat(ci.value), lVal = parseFloat(li.value);
+var cCm = cVal > 0 ? toCm(cVal) : null;
+var lCm = !isNaN(lVal) && lVal >= 0 ? toCm(lVal) : null;
+state.unit = nextUnit;
+qsa('[data-unit]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-unit') === state.unit)); });
+qs('[data-circ-unit]').textContent = '(' + state.unit + ')';
+qs('[data-len-unit]').textContent = '(' + state.unit + ', optional)';
+if (cCm != null) ci.value = fromCm(+cCm.toFixed(1));
+if (lCm != null) li.value = fromCm(+lCm.toFixed(1));
+ci.placeholder = state.unit === 'in' ? 'e.g. 5.5' : 'e.g. 14';
+li.placeholder = state.unit === 'in' ? 'e.g. 1.2' : 'e.g. 3';
+renderPresets(); renderResult();
+});
+});
+qs('[data-preset]').addEventListener('change', function (e) {
+var p = PRESETS[state.species][e.target.value];
+if (!p) return;
+qs('[data-circ]').value = fromCm(p[1]);
+qs('[data-len]').value = fromCm(p[2]);
+renderResult();
+});
+qs('[data-circ]').addEventListener('input', renderResult);
+qs('[data-len]').addEventListener('input', renderResult);
+qsa('[data-filter]').forEach(function (btn) {
+btn.addEventListener('click', function () {
+state.breedFilter = btn.getAttribute('data-filter');
+qsa('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+renderBreedTable();
+});
+});
+qs('[data-gal-thumbs]').addEventListener('click', function (e) {
+var b = e.target.closest('[data-switch-vid]');
+if (b) showGallery(b.getAttribute('data-switch-vid'));
+});
+qsa('[data-gal]').forEach(function (b) {
+b.addEventListener('click', function () { showGallery(b.getAttribute('data-gal')); });
+});
+qs('[data-specs-toggle]').addEventListener('click', function () {
+var dr = qs('[data-specs-drawer]');
+var open = dr.classList.toggle('is-open');
+this.setAttribute('aria-expanded', String(open));
+this.textContent = open ? 'Hide Full Specs −' : 'View Full Specs +';
+});
+qs('[data-faq-list]').addEventListener('click', function (e) {
+var b = e.target.closest('.icp-faq-q');
+if (!b) return;
+var item = b.closest('.icp-faq-item');
+var open = item.classList.toggle('is-open');
+b.setAttribute('aria-expanded', String(open));
+});
+qs('[data-contact-form]').addEventListener('submit', function (e) {
+e.preventDefault();
+var name = qs('#icp-cname-{{ section.id }}').value.trim();
+var email = qs('#icp-cemail-{{ section.id }}').value.trim();
+var pet = qs('#icp-cpet-{{ section.id }}').value.trim();
+var body = qs('#icp-cmsg-{{ section.id }}').value.trim();
+var msgEl = qs('[data-form-msg]');
+var subject = encodeURIComponent('ICARE-PET Sizing Inquiry from ' + name);
+var content = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nPet / Muzzle: ' + (pet || 'Not specified') + '\n\nQuestion:\n' + body);
+msgEl.classList.add('is-visible');
+msgEl.innerHTML = 'Thank you, <strong>' + name + '</strong>. Ready to send to <strong>info@icare-pet.com</strong>. <a href="mailto:info@icare-pet.com?subject=' + subject + '&body=' + content + '" style="color:#165e55;font-weight:700;text-decoration:underline;">Open in email app &rarr;</a>';
+});
+root.addEventListener('click', function (e) {
+if (e.target.closest('[data-open-cart]')) {
+renderCart(); openCart(); return;
+}
+if (e.target.closest('[data-close-cart]') || e.target.hasAttribute('data-cart-drawer')) { closeCart(); return; }
+var rem = e.target.closest('[data-remove]');
+if (rem) {
+var rSku = rem.getAttribute('data-remove');
+delete cart[rSku];
+saveCart(); renderCart();
+showToast('Removed ' + (PRODUCTS[rSku] ? PRODUCTS[rSku].name : rSku));
+if (VARIANT_IDS[rSku]) {
+fetch('/cart/change.js', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ id: String(VARIANT_IDS[rSku]), quantity: 0 })
+}).catch(function () {});
+}
+return;
+}
+if (e.target.closest('[data-clear-cart]')) {
+cart = {};
+saveCart(); renderCart();
+showToast('Cart cleared');
+fetch('/cart/clear.js', { method: 'POST' }).catch(function () {});
+return;
+}
+var qbtn = e.target.closest('[data-q]');
+if (qbtn) {
+var sku = qbtn.getAttribute('data-sku');
+var next = Math.max(0, (cart[sku] || 0) + Number(qbtn.getAttribute('data-q')));
+if (next === 0) delete cart[sku];
+else cart[sku] = next;
+saveCart(); renderCart(); return;
+}
+var add = e.target.closest('[data-add]');
+if (add) { addToShopifyCart([{ sku: add.getAttribute('data-add'), qty: 1 }]); return; }
+var bdl = e.target.closest('[data-add-bundle]');
+if (bdl) { addToShopifyCart([{ sku: 'ICP-PNB5', qty: 1 }, { sku: bdl.getAttribute('data-add-bundle'), qty: 1 }]); }
+});
+document.addEventListener('click', function (e) {
+if (!isMobileViewport()) return;
+var headerCart = e.target.closest('[data-testid="cart-drawer-trigger"], [aria-controls="cart-drawer"], .header__icon--cart, header a[href="/cart"]');
+if (!headerCart) return;
+e.preventDefault();
+e.stopImmediatePropagation();
+goDirectToPayment(true);
+}, true);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
+  function mountHeaderNav() {
+    var navItems = [
+      ['Video Demos', '#icp-videos'],
+      ['Advantages', '#icp-advantages'],
+      ['Nebulizer', '#icp-product'],
+      ['Masks', '#icp-masks'],
+      ['Size Finder', '#icp-finder'],
+      ['How to Measure', '#icp-measure'],
+      ['FAQ', '#icp-faq']
+    ];
+    /* Desktop top header next to Home (placed OUTSIDE <header-menu> inside .header__column--left so Horizon JS never removes/hides it) */
+    if (!document.querySelector('header .icp-hdr-links') && !document.querySelector('header a[href*="#icp-"]')) {
+      var hm = document.querySelector('header header-menu');
+      var targetParent = hm ? hm.parentNode : document.querySelector('header .header__column--left');
+      if (targetParent) {
+        var ul = document.createElement('ul');
+        ul.className = 'icp-hdr-links';
+        ul.setAttribute('data-icp-nav', '1');
+        ul.setAttribute('data-skip-node-update', 'true');
+        ul.innerHTML = navItems.map(function (pair) {
+          return '<li><a href="' + pair[1] + '">' + pair[0] + '</a></li>';
+        }).join('');
+        if (hm && hm.nextSibling) targetParent.insertBefore(ul, hm.nextSibling);
+        else targetParent.appendChild(ul);
+      }
+    }
+    /* Mobile hamburger menu drawer next to Home */
+    var mobHome = document.querySelector('header .menu-drawer__menu a[href="/"]');
+    if (mobHome && !document.querySelector('.menu-drawer__menu [data-icp-nav]')) {
+      var mLi = mobHome.closest('li');
+      var mRef = mLi.nextSibling;
+      navItems.forEach(function (pair, idx) {
+        var li = mLi.cloneNode(true);
+        li.setAttribute('data-icp-nav', '1');
+        li.style.setProperty('--menu-drawer-animation-index', String(idx + 2));
+        var a = li.querySelector('a');
+        if (a) {
+          a.removeAttribute('id');
+          a.setAttribute('href', pair[1]);
+          a.removeAttribute('aria-current');
+          var t = a.querySelector('.menu-drawer__menu-item-text') || a;
+          t.textContent = pair[0];
+          a.addEventListener('click', function () {
+            var det = a.closest('details');
+            if (det) det.removeAttribute('open');
+          });
+        }
+        mLi.parentNode.insertBefore(li, mRef);
+      });
+    }
+  }
+
+  mountHeaderNav();
+  window.addEventListener('load', mountHeaderNav);
+  setTimeout(mountHeaderNav, 500);
+  renderPresets();
+  renderMasks(null);
+  renderMeter(null);
+  renderBreedTable();
+  showGallery('cat', 0);
+  renderCart();
+})();
+</script>
+{% endif %}
+{% schema %}
+{
+  "name": "ICARE-PET Nebulizer Pro",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Main Image (optional override; defaults to hero-cat.jpg)"
+    },
+    {
+      "type": "checkbox",
+      "id": "only_on_homepage",
+      "label": "Restrict display to homepage only",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_topbar",
+      "label": "Show Free US Shipping announcement bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "open_checkout_new_tab",
+      "label": "Open dedicated Shopify payment page in a new tab",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "files_base_url",
+      "label": "Image CDN Base URL (no trailing slash)",
+      "default": "https://cdn.shopify.com/s/files/1/0788/8361/8906/files"
+    },
+    {
+      "type": "text",
+      "id": "dog_video_url",
+      "label": "Dog Usage Demo Video URL (MP4)",
+      "default": "https://cdn.shopify.com/videos/c/vp/bfcb04dcb4484bd4a8a224dcb6c66ea2/bfcb04dcb4484bd4a8a224dcb6c66ea2.HD-720p-4.5Mbps-106577540.mp4"
+    },
+    {
+      "type": "text",
+      "id": "cat_video_url",
+      "label": "Cat Usage Demo Video URL (MP4)",
+      "default": "https://cdn.shopify.com/videos/c/vp/4ce1d1af69de446c83a87705f1aecfb1/4ce1d1af69de446c83a87705f1aecfb1.HD-720p-4.5Mbps-106577541.mp4"
+    },
+    {
+      "type": "text",
+      "id": "variant_pnb5",
+      "label": "Variant ID: Nebulizer Unit (ICP-PNB5 · $65.00)",
+      "default": "68906465263706"
+    },
+    {
+      "type": "text",
+      "id": "variant_mk01",
+      "label": "Variant ID: Small Mask (ICP-MK01 · $28.00)",
+      "default": "68906735763546"
+    },
+    {
+      "type": "text",
+      "id": "variant_mk02",
+      "label": "Variant ID: Medium Mask (ICP-MK02 · $32.00)",
+      "default": "68906741530714"
+    },
+    {
+      "type": "text",
+      "id": "variant_mk03",
+      "label": "Variant ID: Large Mask (ICP-MK03 · $38.00)",
+      "default": "68906746708058"
+    }
+  ],
+  "presets": [
+    { "name": "ICARE-PET Nebulizer Pro" }
+  ]
+}
+{% endschema %}

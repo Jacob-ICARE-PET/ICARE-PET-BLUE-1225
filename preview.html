@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICARE-PET 新版网站效果图预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f5f9;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #12455d;
+      color: #fff;
+      padding: 16px 24px;
+      box-shadow: 0 6px 24px rgba(18, 69, 93, 0.18);
+    }
+    .bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+    .title span {
+      opacity: 0.72;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-left: 8px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn.primary {
+      background: #f07b1a;
+      border-color: #f07b1a;
+    }
+    .btn.primary:hover { background: #d9690e; }
+    main {
+      max-width: 1200px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      gap: 28px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e7ebee;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 36px rgba(16, 33, 54, 0.06);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #2a1b3d;
+    }
+    .card-head a {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #44318d;
+      text-decoration: none;
+    }
+    .card-head a:hover { text-decoration: underline; }
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1.55fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .shot {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid #e7ebee;
+      box-shadow: 0 8px 28px rgba(16, 33, 54, 0.08);
+    }
+    .mobile-wrap {
+      max-width: 390px;
+      margin: 0 auto;
+    }
+    .note {
+      font-size: 0.9rem;
+      color: #5e7086;
+      margin: 0 0 14px;
+    }
+    @media (max-width: 900px) {
+      .grid2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="title">ICARE-PET 新版网站效果图预览<span>独立目录：icare-pet-aerokat-style（未覆盖旧站）</span></div>
+      <div class="actions">
+        <a class="btn primary" href="index.html">打开完整可交互网页 (index.html) &rarr;</a>
+        <a class="btn" href="#full">查看桌面整页长图</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head">
+          <h2>桌面端首屏效果（1440 &times; 920）</h2>
+          <a href="preview/desktop-hero.png" target="_blank">查看原图 PNG &rarr;</a>
+        </div>
+        <p class="note">彩盒医疗海蓝渐变 Hero、品牌橙主按钮、悬浮 ICP-PNB5 产品卡与免费美国包邮提示条。</p>
+        <a href="preview/desktop-hero.png" target="_blank">
+          <img class="shot" src="preview/desktop-hero.png" alt="ICARE-PET 桌面端首屏效果图" />
+        </a>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>移动端首屏效果（390px）</h2>
+          <a href="preview/mobile-390.png" target="_blank">查看原图 PNG &rarr;</a>
+        </div>
+        <p class="note">手机宽度下自动折行与单列排布，无横向溢出。</p>
+        <div class="mobile-wrap">
+          <a href="preview/mobile-390.png" target="_blank">
+            <img class="shot" src="preview/mobile-390.png" alt="ICARE-PET 移动端 390px 效果图" />
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" id="full">
+      <div class="card-head">
+        <h2>桌面端完整页面长图（从顶部到页脚）</h2>
+        <a href="preview/desktop-full.png" target="_blank">打开高清原图 PNG &rarr;</a>
+      </div>
+      <p class="note">包含 Advantages、交替图文聚焦、官方参数带、三款面罩卡片、Mask Size Finder、分界线视频演示区、前端口鼻测量图解、品种参考表、FAQ 与联系页脚。点击图片可放大查看原图。</p>
+      <a href="preview/desktop-full.png" target="_blank">
+        <img class="shot" src="preview/desktop-full.png" alt="ICARE-PET 桌面端整页效果图" />
+      </a>
+    </section>
+  </main>
+</body>
+</html>
